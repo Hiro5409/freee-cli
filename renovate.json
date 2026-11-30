@@ -17,12 +17,16 @@
   ],
   "packageRules": [
     {
-      "description": "git ls-remote gives no commit dates to age, and check:generated holds any schema update that changes the generated commands until they are regenerated.",
+      "description": "git ls-remote gives no commit dates to age. Regenerate the commands from the updated schema with the Bun version in mise.toml.",
       "matchDepNames": ["freee/freee-api-schema"],
       "minimumReleaseAge": null,
-      "prBodyNotes": [
-        "If check:generated fails, run `bun run generate-types`, commit the result to this branch, and release the regenerated commands, as a breaking change if existing calls stop working."
-      ]
+      "postUpgradeTasks": {
+        "installTools": { "mise": {} },
+        "commands": [
+          "mise exec bun -- bun ci --ignore-scripts",
+          "mise exec bun -- bun run generate-types"
+        ]
+      }
     },
     {
       "description": "Keep the TypeScript 7-compatible OpenAPI generator on its prerelease channel and require review before opening an update PR.",
