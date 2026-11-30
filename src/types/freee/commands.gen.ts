@@ -1152,7 +1152,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -1211,7 +1211,7 @@ export const commands = [
     path: "/api/1/sections",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -1303,7 +1303,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -1754,7 +1754,7 @@ export const commands = [
     path: "/api/1/deals",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "issue_date",
@@ -1876,7 +1876,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "issue_date",
@@ -2348,7 +2348,7 @@ export const commands = [
     path: "/api/1/manual_journals",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "issue_date",
@@ -2440,7 +2440,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "issue_date",
@@ -2717,7 +2717,7 @@ export const commands = [
     path: "/api/1/items",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -2799,7 +2799,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -2834,7 +2834,7 @@ export const commands = [
     path: "/api/1/items/code/upsert",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "code",
@@ -2994,7 +2994,7 @@ export const commands = [
     path: "/api/1/walletables",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -3121,7 +3121,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "name",
@@ -3241,7 +3241,7 @@ export const commands = [
     path: "/api/1/transfers",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "to_walletable_id",
@@ -3548,7 +3548,7 @@ export const commands = [
     path: "/api/1/wallet_txns",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "entry_side",
@@ -7144,7 +7144,7 @@ export const commands = [
     path: "/api/1/expense_applications",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "title",
@@ -7286,7 +7286,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "title",
@@ -8018,22 +8018,6 @@ export const commands = [
         description: "申請日で絞込：終了日(yyyy-mm-dd)",
       },
       {
-        name: "start_last_approval_date",
-        location: "query",
-        required: false,
-        type: "string",
-        multiple: false,
-        description: "最新の承認日で絞込：開始日(yyyy-mm-dd)",
-      },
-      {
-        name: "end_last_approval_date",
-        location: "query",
-        required: false,
-        type: "string",
-        multiple: false,
-        description: "最新の承認日で絞込：終了日(yyyy-mm-dd)",
-      },
-      {
         name: "start_issue_date",
         location: "query",
         required: false,
@@ -8215,7 +8199,7 @@ export const commands = [
     path: "/api/1/payment_requests",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "title",
@@ -8417,7 +8401,7 @@ export const commands = [
       },
     ],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "title",
@@ -8731,7 +8715,7 @@ export const commands = [
     path: "/api/1/approval_requests",
     parameters: [],
     body: {
-      required: true,
+      required: false,
       fields: [
         {
           name: "application_date",

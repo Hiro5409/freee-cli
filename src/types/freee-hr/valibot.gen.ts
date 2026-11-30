@@ -1225,23 +1225,7 @@ export const vApiV1EmployeesWorkRecordSerializer = v.object({
       v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
     ),
   ),
-  half_paid_holiday_mins: v.optional(
-    v.pipe(
-      v.number(),
-      v.integer(),
-      v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2147483648"),
-      v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
-    ),
-  ),
   half_special_holiday_mins: v.optional(
-    v.pipe(
-      v.number(),
-      v.integer(),
-      v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2147483648"),
-      v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
-    ),
-  ),
-  hourly_paid_holiday_mins: v.optional(
     v.pipe(
       v.number(),
       v.integer(),
@@ -1278,7 +1262,6 @@ export const vApiV1EmployeesWorkRecordSerializer = v.object({
     ),
   ),
   note: v.optional(v.pipe(v.string(), v.maxLength(255))),
-  paid_holiday: v.optional(v.number()),
   paid_holidays: v.optional(
     v.array(
       v.object({
@@ -3234,7 +3217,7 @@ export const vApiV1EmployeeYearendAdjustmentPreviousJobSerializer = v.nullable(
     ),
     company_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
     company_address: v.optional(v.pipe(v.string(), v.maxLength(255))),
-    retire_date: v.nullish(v.pipe(v.string(), v.isoDate())),
+    retire_date: v.optional(v.pipe(v.string(), v.isoDate())),
   }),
 );
 
@@ -3698,39 +3681,8 @@ export const vApiV1EmployeesAssignedAttendanceTagSerializer = v.object({
   amount: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(999)),
 });
 
-export const vApiV1EmployeesAttendanceMinsTagSerializer = v.object({
-  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-  name: v.string(),
-  description: v.string(),
-  input_unit_mins: v.picklist([1, 5, 10, 15, 30, 60]),
-  max_mins: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(5999)),
-  published: v.boolean(),
-  is_employee_usable: v.boolean(),
-});
-
-export const vApiV1EmployeesAssignedAttendanceMinsTagSerializer = v.object({
-  attendance_mins_tag: vApiV1EmployeesAttendanceMinsTagSerializer,
-  mins: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(5999)),
-});
-
-export const vApiV1EmployeesAttendanceMinsTagUpdateRequestSerializer = v.object({
-  attendance_tag_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-  mins: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(5999)),
-});
-
 export const vApiV1EmployeesAttendanceTagsControllerShowResponse = v.object({
   employee_attendance_tags: v.optional(v.array(vApiV1EmployeesAssignedAttendanceTagSerializer)),
-  employee_attendance_mins_tags: v.optional(
-    v.array(vApiV1EmployeesAssignedAttendanceMinsTagSerializer),
-  ),
-});
-
-export const vApiV1EmployeesAttendanceTagsControllerUpdateResponse = v.object({
-  employee_attendance_tags: v.optional(v.array(vApiV1EmployeesAssignedAttendanceTagSerializer)),
-  employee_attendance_mins_tags: v.optional(
-    v.array(vApiV1EmployeesAssignedAttendanceMinsTagSerializer),
-  ),
 });
 
 export const vApiV1EmployeesAttendanceTagSerializer = v.object({
@@ -3745,7 +3697,6 @@ export const vApiV1EmployeesAttendanceTagSerializer = v.object({
 
 export const vApiV1EmployeesAttendanceTagsControllerIndexResponse = v.object({
   employee_attendance_tags: v.optional(v.array(vApiV1EmployeesAttendanceTagSerializer)),
-  employee_attendance_mins_tags: v.optional(v.array(vApiV1EmployeesAttendanceMinsTagSerializer)),
 });
 
 export const vApiV1EmployeesAttendanceTagUpdateRequestSerializer = v.object({
@@ -3755,31 +3706,7 @@ export const vApiV1EmployeesAttendanceTagUpdateRequestSerializer = v.object({
 
 export const vApiV1EmployeesAttendanceTagsControllerUpdateBody = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-  employee_attendance_tags: v.optional(
-    v.array(vApiV1EmployeesAttendanceTagUpdateRequestSerializer),
-  ),
-  employee_attendance_mins_tags: v.optional(
-    v.array(vApiV1EmployeesAttendanceMinsTagUpdateRequestSerializer),
-  ),
-});
-
-export const vApiV1EmployeesAttendanceMinsTagSummary = v.object({
-  attendance_mins_tag: v.object({
-    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-    company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-    name: v.string(),
-    description: v.string(),
-    input_unit_mins: v.picklist([1, 5, 10, 15, 30, 60]),
-    max_mins: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(5999)),
-    published: v.boolean(),
-    is_employee_usable: v.boolean(),
-  }),
-  mins: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(44640)),
-});
-
-export const vApiV1EmployeesAttendanceMinsTagSummaryUpdateRequestSerializer = v.object({
-  attendance_tag_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-  mins: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(44640)),
+  employee_attendance_tags: v.array(vApiV1EmployeesAttendanceTagUpdateRequestSerializer),
 });
 
 export const vApiV1EmployeesAttendanceTagSummary = v.object({
@@ -3797,16 +3724,10 @@ export const vApiV1EmployeesAttendanceTagSummary = v.object({
 
 export const vApiV1EmployeesAttendanceTagSummariesControllerShowResponse = v.object({
   employee_attendance_tag_summaries: v.optional(v.array(vApiV1EmployeesAttendanceTagSummary)),
-  employee_attendance_mins_tag_summaries: v.optional(
-    v.array(vApiV1EmployeesAttendanceMinsTagSummary),
-  ),
 });
 
 export const vApiV1EmployeesAttendanceTagSummariesControllerUpdateResponse = v.object({
   employee_attendance_tag_summaries: v.optional(v.array(vApiV1EmployeesAttendanceTagSummary)),
-  employee_attendance_mins_tag_summaries: v.optional(
-    v.array(vApiV1EmployeesAttendanceMinsTagSummary),
-  ),
 });
 
 export const vApiV1EmployeesAttendanceTagSummaryUpdateRequestSerializer = v.object({
@@ -3816,11 +3737,8 @@ export const vApiV1EmployeesAttendanceTagSummaryUpdateRequestSerializer = v.obje
 
 export const vApiV1EmployeesAttendanceTagSummariesControllerUpdateBody = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),
-  employee_attendance_tag_summaries: v.optional(
-    v.array(vApiV1EmployeesAttendanceTagSummaryUpdateRequestSerializer),
-  ),
-  employee_attendance_mins_tag_summaries: v.optional(
-    v.array(vApiV1EmployeesAttendanceMinsTagSummaryUpdateRequestSerializer),
+  employee_attendance_tag_summaries: v.array(
+    vApiV1EmployeesAttendanceTagSummaryUpdateRequestSerializer,
   ),
 });
 
@@ -4680,8 +4598,9 @@ export const vUpdateEmployeesAttendanceTagsPath = v.object({
   date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
 });
 
-export const vUpdateEmployeesAttendanceTagsResponse =
-  vApiV1EmployeesAttendanceTagsControllerUpdateResponse;
+export const vUpdateEmployeesAttendanceTagsResponse = v.object({
+  employee_attendance_tags: v.optional(v.array(vApiV1EmployeesAssignedAttendanceTagSerializer)),
+});
 
 export const vGetSalariesEmployeePayrollStatementsQuery = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647)),

@@ -4303,7 +4303,9 @@ export function handleDownloadReceipt(
       }
       const body = response?.body;
       if (body !== undefined) {
-        return new HttpResponse(body, { status: response?.status ?? 200 });
+        return HttpResponse.text(typeof body === "string" ? body : JSON.stringify(body), {
+          status: response?.status ?? 200,
+        });
       }
       if (options?.responseFallback === "passthrough") {
         return;

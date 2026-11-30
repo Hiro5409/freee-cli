@@ -853,9 +853,7 @@ export type ApiV1EmployeesWorkRecordSerializer = {
     | "compensatory_holiday"
     | "special_holiday";
   early_leaving_mins?: number;
-  half_paid_holiday_mins?: number;
   half_special_holiday_mins?: number;
-  hourly_paid_holiday_mins?: number;
   hourly_special_holiday_mins?: number;
   is_absence?: boolean;
   is_editable?: boolean;
@@ -864,7 +862,6 @@ export type ApiV1EmployeesWorkRecordSerializer = {
   normal_work_clock_out_at?: string | null;
   normal_work_mins?: number;
   note?: string;
-  paid_holiday?: number;
   paid_holidays?: Array<{
     type: "full" | "half" | "morning_off" | "afternoon_off" | "hourly";
     mins: number;
@@ -1910,7 +1907,7 @@ export type ApiV1EmployeeYearendAdjustmentPreviousJobSerializer = {
   withholding_tax_amount?: number;
   company_name?: string;
   company_address?: string;
-  retire_date?: string | null;
+  retire_date?: string;
 } | null;
 
 export type ApiV1EmployeeYearendAdjustmentControllerUpdateInsuranceBody = {
@@ -2316,46 +2313,17 @@ export type ApiV1EmployeesAssignedAttendanceTagSerializer = {
   amount: number;
 };
 
-export type ApiV1EmployeesAssignedAttendanceMinsTagSerializer = {
-  attendance_mins_tag: ApiV1EmployeesAttendanceMinsTagSerializer;
-  mins: number;
-};
-
-export type ApiV1EmployeesAttendanceMinsTagSerializer = {
-  id: number;
-  company_id: number;
-  name: string;
-  description: string;
-  input_unit_mins: 1 | 5 | 10 | 15 | 30 | 60;
-  max_mins: number;
-  published: boolean;
-  is_employee_usable: boolean;
-};
-
-export type ApiV1EmployeesAttendanceMinsTagUpdateRequestSerializer = {
-  attendance_tag_id: number;
-  mins: number;
-};
-
 export type ApiV1EmployeesAttendanceTagsControllerIndexResponse = {
   employee_attendance_tags?: Array<ApiV1EmployeesAttendanceTagSerializer>;
-  employee_attendance_mins_tags?: Array<ApiV1EmployeesAttendanceMinsTagSerializer>;
 };
 
 export type ApiV1EmployeesAttendanceTagsControllerShowResponse = {
   employee_attendance_tags?: Array<ApiV1EmployeesAssignedAttendanceTagSerializer>;
-  employee_attendance_mins_tags?: Array<ApiV1EmployeesAssignedAttendanceMinsTagSerializer>;
 };
 
 export type ApiV1EmployeesAttendanceTagsControllerUpdateBody = {
   company_id: number;
-  employee_attendance_tags?: Array<ApiV1EmployeesAttendanceTagUpdateRequestSerializer>;
-  employee_attendance_mins_tags?: Array<ApiV1EmployeesAttendanceMinsTagUpdateRequestSerializer>;
-};
-
-export type ApiV1EmployeesAttendanceTagsControllerUpdateResponse = {
-  employee_attendance_tags?: Array<ApiV1EmployeesAssignedAttendanceTagSerializer>;
-  employee_attendance_mins_tags?: Array<ApiV1EmployeesAssignedAttendanceMinsTagSerializer>;
+  employee_attendance_tags: Array<ApiV1EmployeesAttendanceTagUpdateRequestSerializer>;
 };
 
 export type ApiV1EmployeesAttendanceTagSerializer = {
@@ -2375,37 +2343,15 @@ export type ApiV1EmployeesAttendanceTagUpdateRequestSerializer = {
 
 export type ApiV1EmployeesAttendanceTagSummariesControllerShowResponse = {
   employee_attendance_tag_summaries?: Array<ApiV1EmployeesAttendanceTagSummary>;
-  employee_attendance_mins_tag_summaries?: Array<ApiV1EmployeesAttendanceMinsTagSummary>;
 };
 
 export type ApiV1EmployeesAttendanceTagSummariesControllerUpdateBody = {
   company_id: number;
-  employee_attendance_tag_summaries?: Array<ApiV1EmployeesAttendanceTagSummaryUpdateRequestSerializer>;
-  employee_attendance_mins_tag_summaries?: Array<ApiV1EmployeesAttendanceMinsTagSummaryUpdateRequestSerializer>;
+  employee_attendance_tag_summaries: Array<ApiV1EmployeesAttendanceTagSummaryUpdateRequestSerializer>;
 };
 
 export type ApiV1EmployeesAttendanceTagSummariesControllerUpdateResponse = {
   employee_attendance_tag_summaries?: Array<ApiV1EmployeesAttendanceTagSummary>;
-  employee_attendance_mins_tag_summaries?: Array<ApiV1EmployeesAttendanceMinsTagSummary>;
-};
-
-export type ApiV1EmployeesAttendanceMinsTagSummary = {
-  attendance_mins_tag: {
-    id: number;
-    company_id: number;
-    name: string;
-    description: string;
-    input_unit_mins: 1 | 5 | 10 | 15 | 30 | 60;
-    max_mins: number;
-    published: boolean;
-    is_employee_usable: boolean;
-  };
-  mins: number;
-};
-
-export type ApiV1EmployeesAttendanceMinsTagSummaryUpdateRequestSerializer = {
-  attendance_tag_id: number;
-  mins: number;
 };
 
 export type ApiV1EmployeesAttendanceTagSummary = {
@@ -3867,7 +3813,9 @@ export type UpdateEmployeesAttendanceTagsError =
   UpdateEmployeesAttendanceTagsErrors[keyof UpdateEmployeesAttendanceTagsErrors];
 
 export type UpdateEmployeesAttendanceTagsResponses = {
-  200: ApiV1EmployeesAttendanceTagsControllerUpdateResponse;
+  200: {
+    employee_attendance_tags?: Array<ApiV1EmployeesAssignedAttendanceTagSerializer>;
+  };
 };
 
 export type UpdateEmployeesAttendanceTagsResponse =

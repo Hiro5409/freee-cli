@@ -1839,12 +1839,7 @@ export const commands = [
       fields: [
         {
           name: "employee_attendance_tag_summaries",
-          required: false,
-          type: "array",
-        },
-        {
-          name: "employee_attendance_mins_tag_summaries",
-          required: false,
+          required: true,
           type: "array",
         },
       ],
@@ -1927,12 +1922,7 @@ export const commands = [
       fields: [
         {
           name: "employee_attendance_tags",
-          required: false,
-          type: "array",
-        },
-        {
-          name: "employee_attendance_mins_tags",
-          required: false,
+          required: true,
           type: "array",
         },
       ],

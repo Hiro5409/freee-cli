@@ -3472,7 +3472,7 @@ export type ExpenseApplicationsIndexResponse = {
     id: number;
     company_id: number;
     title: string;
-    issue_date: string | null;
+    issue_date: string;
     description?: string;
     total_amount?: number;
     status: "draft" | "in_progress" | "approved" | "rejected" | "feedback";
@@ -3524,7 +3524,7 @@ export type ExpenseApplicationResponse = {
     id: number;
     company_id: number;
     title: string;
-    issue_date: string | null;
+    issue_date: string;
     description?: string | null;
     total_amount?: number;
     status: "draft" | "in_progress" | "approved" | "rejected" | "feedback";
@@ -4377,7 +4377,6 @@ export type PurchaseRequestFormIndexResponse = {
     description: string | null;
     status: "draft" | "active" | "deleted";
     form_order: number | null;
-    route_setting_count: number;
   }>;
 };
 
@@ -5709,7 +5708,7 @@ export type GetTagResponses = {
 export type GetTagResponse = GetTagResponses[keyof GetTagResponses];
 
 export type UpdateTagData = {
-  body: TagParams;
+  body?: TagParams;
   path: {
     id: number;
   };
@@ -5762,7 +5761,7 @@ export type GetSectionsResponses = {
 export type GetSectionsResponse = GetSectionsResponses[keyof GetSectionsResponses];
 
 export type CreateSectionData = {
-  body: SectionParams;
+  body?: SectionParams;
   path?: never;
   query?: never;
   url: "/api/1/sections";
@@ -5839,7 +5838,7 @@ export type GetSectionResponses = {
 export type GetSectionResponse = GetSectionResponses[keyof GetSectionResponses];
 
 export type UpdateSectionData = {
-  body: SectionParams;
+  body?: SectionParams;
   path: {
     id: number;
   };
@@ -6070,7 +6069,7 @@ export type GetDealsResponses = {
 export type GetDealsResponse = GetDealsResponses[keyof GetDealsResponses];
 
 export type CreateDealData = {
-  body: DealCreateParams;
+  body?: DealCreateParams;
   path?: never;
   query?: never;
   url: "/api/1/deals";
@@ -6148,7 +6147,7 @@ export type GetDealResponses = {
 export type GetDealResponse = GetDealResponses[keyof GetDealResponses];
 
 export type UpdateDealData = {
-  body: DealUpdateParams;
+  body?: DealUpdateParams;
   path: {
     id: number;
   };
@@ -6388,7 +6387,7 @@ export type GetManualJournalsResponse =
   GetManualJournalsResponses[keyof GetManualJournalsResponses];
 
 export type CreateManualJournalData = {
-  body: ManualJournalCreateParams;
+  body?: ManualJournalCreateParams;
   path?: never;
   query?: never;
   url: "/api/1/manual_journals";
@@ -6468,7 +6467,7 @@ export type GetManualJournalResponses = {
 export type GetManualJournalResponse = GetManualJournalResponses[keyof GetManualJournalResponses];
 
 export type UpdateManualJournalData = {
-  body: ManualJournalUpdateParams;
+  body?: ManualJournalUpdateParams;
   path: {
     id: number;
   };
@@ -6768,7 +6767,7 @@ export type GetItemsResponses = {
 export type GetItemsResponse = GetItemsResponses[keyof GetItemsResponses];
 
 export type CreateItemData = {
-  body: ItemParams;
+  body?: ItemParams;
   path?: never;
   query?: never;
   url: "/api/1/items";
@@ -6844,7 +6843,7 @@ export type GetItemResponses = {
 export type GetItemResponse = GetItemResponses[keyof GetItemResponses];
 
 export type UpdateItemData = {
-  body: ItemParams;
+  body?: ItemParams;
   path: {
     id: number;
   };
@@ -6868,7 +6867,7 @@ export type UpdateItemResponses = {
 export type UpdateItemResponse = UpdateItemResponses[keyof UpdateItemResponses];
 
 export type ApiV1ItemsUpsertByCodeData = {
-  body: {
+  body?: {
     code: string;
     company_id: number;
     item: {
@@ -7037,7 +7036,7 @@ export type GetWalletablesResponses = {
 export type GetWalletablesResponse = GetWalletablesResponses[keyof GetWalletablesResponses];
 
 export type CreateWalletableData = {
-  body: WalletableCreateParams;
+  body?: WalletableCreateParams;
   path?: never;
   query?: never;
   url: "/api/1/walletables";
@@ -7123,7 +7122,7 @@ export type GetWalletableResponses = {
 export type GetWalletableResponse = GetWalletableResponses[keyof GetWalletableResponses];
 
 export type UpdateWalletableData = {
-  body: WalletableUpdateParams;
+  body?: WalletableUpdateParams;
   path: {
     id: number;
     type: "bank_account" | "credit_card" | "wallet";
@@ -7237,7 +7236,7 @@ export type GetTransfersResponses = {
 export type GetTransfersResponse = GetTransfersResponses[keyof GetTransfersResponses];
 
 export type CreateTransferData = {
-  body: TransferParams;
+  body?: TransferParams;
   path?: never;
   query?: never;
   url: "/api/1/transfers";
@@ -7372,7 +7371,7 @@ export type GetWalletTxnsResponses = {
 export type GetWalletTxnsResponse = GetWalletTxnsResponses[keyof GetWalletTxnsResponses];
 
 export type CreateWalletTxnData = {
-  body: WalletTxnParams;
+  body?: WalletTxnParams;
   path?: never;
   query?: never;
   url: "/api/1/wallet_txns";
@@ -8822,7 +8821,7 @@ export type DownloadReceiptErrors = {
 export type DownloadReceiptError = DownloadReceiptErrors[keyof DownloadReceiptErrors];
 
 export type DownloadReceiptResponses = {
-  200: Blob | File;
+  200: string;
 };
 
 export type DownloadReceiptResponse = DownloadReceiptResponses[keyof DownloadReceiptResponses];
@@ -8869,7 +8868,7 @@ export type GetExpenseApplicationsResponse =
   GetExpenseApplicationsResponses[keyof GetExpenseApplicationsResponses];
 
 export type CreateExpenseApplicationData = {
-  body: ExpenseApplicationCreateParams;
+  body?: ExpenseApplicationCreateParams;
   path?: never;
   query?: never;
   url: "/api/1/expense_applications";
@@ -8951,7 +8950,7 @@ export type GetExpenseApplicationResponse =
   GetExpenseApplicationResponses[keyof GetExpenseApplicationResponses];
 
 export type UpdateExpenseApplicationData = {
-  body: ExpenseApplicationUpdateParams;
+  body?: ExpenseApplicationUpdateParams;
   path: {
     id: number;
   };
@@ -9392,8 +9391,6 @@ export type GetPaymentRequestsData = {
       "draft" | "in_progress" | "approved" | "rejected" | "feedback" | "unsettled" | "settled";
     start_application_date?: string;
     end_application_date?: string;
-    start_last_approval_date?: string;
-    end_last_approval_date?: string;
     start_issue_date?: string;
     end_issue_date?: string;
     application_number?: number;
@@ -9440,7 +9437,7 @@ export type GetPaymentRequestsResponse =
   GetPaymentRequestsResponses[keyof GetPaymentRequestsResponses];
 
 export type CreatePaymentRequestData = {
-  body: PaymentRequestCreateParams;
+  body?: PaymentRequestCreateParams;
   path?: never;
   query?: never;
   url: "/api/1/payment_requests";
@@ -9521,7 +9518,7 @@ export type GetPaymentRequestResponse =
   GetPaymentRequestResponses[keyof GetPaymentRequestResponses];
 
 export type UpdatePaymentRequestData = {
-  body: PaymentRequestUpdateParams;
+  body?: PaymentRequestUpdateParams;
   path: {
     id: number;
   };
@@ -9613,7 +9610,7 @@ export type GetApprovalRequestsResponse =
   GetApprovalRequestsResponses[keyof GetApprovalRequestsResponses];
 
 export type CreateApprovalRequestData = {
-  body: ApprovalRequestCreateParams;
+  body?: ApprovalRequestCreateParams;
   path?: never;
   query?: never;
   url: "/api/1/approval_requests";

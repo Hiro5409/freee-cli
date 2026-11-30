@@ -4,7 +4,7 @@ import { defineConfig as commands } from "./codegen/commands-plugin.ts";
 import { apis } from "./src/api/apis.ts";
 
 const schemaBaseUrl =
-  "https://raw.githubusercontent.com/freee/freee-api-schema/0f61528c2dceb5c14e4fb84f0fa377550da0156d";
+  "https://raw.githubusercontent.com/freee/freee-api-schema/2c7ea514dce8ed38eb586b90c41030c550e5bf52";
 
 // Generated validators read int64 as a string, number, or BigInt, but requests are sent as JSON,
 // whose numbers freee-cli limits to safe integers.
