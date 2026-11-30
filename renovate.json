@@ -25,7 +25,8 @@
         "commands": [
           "mise exec bun -- bun ci --ignore-scripts",
           "mise exec bun -- bun run generate-types"
-        ]
+        ],
+        "fileFilters": ["src/types/**"]
       }
     },
     {
