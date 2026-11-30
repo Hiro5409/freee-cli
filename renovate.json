@@ -1,7 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>Hiro5409/renovate-config"],
+  "customManagers": [
+    {
+      "description": "Follow the head of the freee API schema repository.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^openapi-ts\\.config\\.ts$/"],
+      "matchStrings": [
+        "https://raw\\.githubusercontent\\.com/freee/freee-api-schema/(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "depNameTemplate": "freee/freee-api-schema",
+      "packageNameTemplate": "https://github.com/freee/freee-api-schema",
+      "currentValueTemplate": "master",
+      "datasourceTemplate": "git-refs"
+    }
+  ],
   "packageRules": [
+    {
+      "description": "git ls-remote gives no commit dates to age, and check:generated holds any schema update that changes the generated commands until they are regenerated.",
+      "matchDepNames": ["freee/freee-api-schema"],
+      "minimumReleaseAge": null,
+      "prBodyNotes": [
+        "If check:generated fails, run `bun run generate-types`, commit the result to this branch, and release the regenerated commands, as a breaking change if existing calls stop working."
+      ]
+    },
     {
       "description": "Keep the TypeScript 7-compatible OpenAPI generator on its prerelease channel and require review before opening an update PR.",
       "matchPackageNames": ["@hey-api/openapi-ts"],

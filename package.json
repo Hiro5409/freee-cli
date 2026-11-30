@@ -46,7 +46,6 @@
     "check:package": "publint run --pack bun",
     "check:generated": "bun run generate-types && git diff --exit-code HEAD -- src/types && test -z \"$(git ls-files --others --exclude-standard -- src/types)\"",
     "prepublishOnly": "bun run check",
-    "api-schema:check": "bun scripts/check-api-schema.ts",
     "generate-types": "openapi-ts --file openapi-ts.config.ts"
   },
   "dependencies": {
