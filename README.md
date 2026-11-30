@@ -18,11 +18,11 @@ freee-cli exists because we believe a CLI is the better interface for coding age
 A CLI gives agents the same interface used by developers, scripts, and CI.
 Commands can be discovered with `--help`, composed with files and pipes, and run directly when debugging.
 
-freee-cli therefore exposes small freee operations rather than application-specific workflows: every result is compact JSON on stdout, every error is one line of JSON on stderr, and every API command accepts `--dry-run`. `auth login` also writes its authorization URL to stderr as a JSON line.
+freee-cli therefore exposes small freee operations rather than application-specific workflows: every result is compact JSON on stdout, every error is one line of JSON on stderr, and every API command accepts `--dry-run`.
 
 ## Generated from official schemas
 
-Every operation that freee has not deprecated in its [OpenAPI schemas](https://github.com/freee/freee-api-schema) for the Accounting, Invoice, and HR APIs is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice, named after its URL `https://api.freee.co.jp/iv`), or `hr`. freee deprecates `GET /api/1/taxes/codes` in its description, so it has no command; `freee accounting tax company show` lists a company's tax codes.
+Every operation that freee has not deprecated in its [OpenAPI schemas](https://github.com/freee/freee-api-schema) for the Accounting, Invoice, and HR APIs is a command named `freee <api> <resource> <action>`.
 
 ```bash
 freee accounting deal list --start-issue-date 2026-08-01 --end-issue-date 2026-08-31 --all
@@ -30,12 +30,6 @@ freee accounting manual-journal create --body '{"issue_date":"2026-08-01","detai
 freee iv quotation cancel --id 7
 freee hr employee bank-account-rule show --employee-id 3 --year 2026 --month 8
 ```
-
-Path and query parameters are flags, and a request body is one `--body` JSON object, given inline, as `@<path>` to a file, or as `-` for standard input. Integers must lie within ±(2^53 - 1). `freee schema <api> <resource> <action>` prints the JSON Schema of the request, and every request is validated against it before it is sent. The selected profile or `--company-id` supplies `company_id`, overriding that field in the body.
-
-`--dry-run` prints the request without sending it. `--all` reads every page of a list. A download writes to `--output <path>`, which must not exist yet. Writes are never retried automatically, but reads are, including `accounting journal list`, which requests a journal export; an `OUTCOME_UNKNOWN` error requires reading the affected resource before retrying. An update replaces the whole resource, as the API does, so build its body from a fresh read.
-
-A journal export is three commands: `accounting journal list` requests it, `accounting journal report status show` reports when it is ready, and `accounting journal report download --output <path>` saves it.
 
 ## Quick Start
 
@@ -68,7 +62,7 @@ freee company switch --id 1234567 --name "My Company"
 
 ### Web operations
 
-Three operations exist only in the freee Web app: `web invoice register-deal`, `web invoice set-sending-status`, and `web walletable sync`. They run in [Agent Browser](https://github.com/vercel-labs/agent-browser) with the profile's encrypted browser session and depend on freee's unpublished Web interfaces, so a freee change can break them.
+`web` commands run operations that exist only in the freee Web app. They run in [Agent Browser](https://github.com/vercel-labs/agent-browser) with the profile's encrypted browser session and depend on freee's unpublished Web interfaces, so a freee change can break them.
 
 ```bash
 freee auth login --web --profile work
@@ -77,8 +71,6 @@ freee web walletable sync --profile work --all
 freee web invoice set-sending-status --profile work --id 456 --status sent
 freee web invoice register-deal --profile work --id 456
 ```
-
-`auth login --web` opens a dedicated browser in which you sign in and select the profile's company; it waits up to five minutes and saves only a verified session. Each operation checks that company before it runs. A single sync waits up to one hour, and `--all` reports the accounts whose sync freee started and finished. `auth status` reports API and browser access separately.
 
 ## Calling from Agents
 

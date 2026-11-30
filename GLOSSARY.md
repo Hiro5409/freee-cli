@@ -21,7 +21,7 @@ An authenticated browser context that can access a Company through the freee Web
 _Avoid_: Profile, API token
 
 **Invoice API**:
-The freee API for quotations, invoices, delivery slips, and other business documents. Its commands are `freee iv`, after its path `/iv`, because `invoice` is one of its resources.
+The freee API for quotations, invoices, delivery slips, and other business documents.
 _Avoid_: invoice, for the API as a whole
 
 **Wallet transaction**:

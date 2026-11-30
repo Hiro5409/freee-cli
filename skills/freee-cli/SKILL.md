@@ -9,12 +9,12 @@ metadata:
 
 # freee-cli
 
-Every freee Accounting, Invoice, and HR API operation that freee has not deprecated is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice), or `hr`; a company's tax codes come from `freee accounting tax company show`. Discover commands with `--help`, and read a request body's shape with `freee schema <api> <resource> <action>` before composing `--body`. Results are compact JSON on stdout, and errors are one line of JSON on stderr.
+Every freee Accounting, Invoice, and HR API operation that freee has not deprecated is a command named `freee <api> <resource> <action>`. Discover commands and their inputs with `--help`.
 
-Before a write batch, resolve one profile and company and verify referenced IDs and side-effect-bearing values with reads. An update replaces the whole resource, so build its body from a fresh read. HR results include personal data such as pension numbers; select only the fields the task needs, for example with `jq`. `web` commands have no company override: verify the profile's company with `freee profile list` first. Keep that target fixed through execution and verification. File uploads use only files explicitly selected by the user.
+Before a write batch, resolve one profile and company and verify referenced IDs and side-effect-bearing values with reads. An update replaces the whole resource, so build its body from a fresh read. HR results include personal data such as pension numbers; select only the fields the task needs, for example with `jq`. Before `web` commands, verify the profile's company with `freee profile list`. Keep that target fixed through execution and verification. File uploads use only files explicitly selected by the user.
 
 Execute reversible operations directly after approval. Use a preview only when it can resolve an open question about the target, scope, or accounting treatment. A preview does not prove write permission or replace approval.
 
 Present the complete batch and intended final state, then wait for explicit user approval. Approval covers the unchanged batch, including dependent writes whose IDs are created by earlier steps. Ask again only if current state or a preview changes the approved target, scope, or intended final state.
 
-Verify the requested state from the structured result or a follow-up read. If a write's outcome is uncertain, inspect the affected resource before retrying: it may already have completed.
+Verify the requested state from the structured result or a follow-up read.
