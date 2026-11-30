@@ -9,7 +9,7 @@ metadata:
 
 # freee-cli
 
-Every freee Accounting, Invoice, and HR API operation is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice), or `hr`. Discover commands with `--help`, and read a request body's shape with `freee schema <api> <resource> <action>` before composing `--body`. Results are compact JSON on stdout, and errors are one line of JSON on stderr.
+Every freee Accounting, Invoice, and HR API operation that freee has not deprecated is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice), or `hr`; a company's tax codes come from `freee accounting tax company show`. Discover commands with `--help`, and read a request body's shape with `freee schema <api> <resource> <action>` before composing `--body`. Results are compact JSON on stdout, and errors are one line of JSON on stderr.
 
 Before a write batch, resolve one profile and company and verify referenced IDs and side-effect-bearing values with reads. An update replaces the whole resource, so build its body from a fresh read. HR results include personal data such as pension numbers; select only the fields the task needs, for example with `jq`. `web` commands have no company override: verify the profile's company with `freee profile list` first. Keep that target fixed through execution and verification. File uploads use only files explicitly selected by the user.
 

@@ -22,7 +22,7 @@ freee-cli therefore exposes small freee operations rather than application-speci
 
 ## Generated from official schemas
 
-Every operation in freee's [OpenAPI schemas](https://github.com/freee/freee-api-schema) for the Accounting, Invoice, and HR APIs is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice, named after its URL `https://api.freee.co.jp/iv`), or `hr`.
+Every operation that freee has not deprecated in its [OpenAPI schemas](https://github.com/freee/freee-api-schema) for the Accounting, Invoice, and HR APIs is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice, named after its URL `https://api.freee.co.jp/iv`), or `hr`. freee deprecates `GET /api/1/taxes/codes` in its description, so it has no command; `freee accounting tax company show` lists a company's tax codes.
 
 ```bash
 freee accounting deal list --start-issue-date 2026-08-01 --end-issue-date 2026-08-31 --all
