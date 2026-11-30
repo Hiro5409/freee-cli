@@ -6,6 +6,23 @@ import { apis } from "./src/api/apis.ts";
 const schemaBaseUrl =
   "https://raw.githubusercontent.com/freee/freee-api-schema/1d4167880761a29a2c0373a12ef58d5d92035dbc";
 
+// Generated validators read int64 as a string, number, or BigInt, but requests are sent as JSON,
+// whose numbers freee-cli limits to safe integers.
+function toSafeIntegers(node: unknown): void {
+  if (typeof node !== "object" || node === null) return;
+  if ("format" in node && node.format === "int64") {
+    Reflect.deleteProperty(node, "format");
+    const minimum =
+      "minimum" in node && typeof node.minimum === "number" ? node.minimum : -Infinity;
+    const maximum = "maximum" in node && typeof node.maximum === "number" ? node.maximum : Infinity;
+    Object.assign(node, {
+      minimum: Math.max(minimum, Number.MIN_SAFE_INTEGER),
+      maximum: Math.min(maximum, Number.MAX_SAFE_INTEGER),
+    });
+  }
+  for (const value of Object.values(node)) toSafeIntegers(value);
+}
+
 export default defineConfig(
   apis.map(({ schema, output: path }) => ({
     input: `${schemaBaseUrl}/${schema}`,
@@ -13,6 +30,7 @@ export default defineConfig(
     parser: {
       filters: { deprecated: false },
       patch: {
+        input: toSafeIntegers,
         operations: {
           "GET /api/1/taxes/codes": (operation) => {
             operation.deprecated = true;

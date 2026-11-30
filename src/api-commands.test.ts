@@ -290,7 +290,7 @@ describe("generated API commands", () => {
         properties: {
           path: {
             properties: {
-              id: { anyOf: [{ type: "number" }, { type: "string" }, { type: "integer" }] },
+              id: { type: "integer", minimum: 1 },
             },
           },
         },

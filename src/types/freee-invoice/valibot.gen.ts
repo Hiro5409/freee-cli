@@ -4,38 +4,18 @@ import * as v from "valibot";
 
 export const vDeliverySlipCancelStatusResponse = v.object({
   delivery_slip: v.object({
-    id: v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     cancel_status: v.picklist(["canceled", "uncanceled"]),
   }),
 });
 
 export const vDeliverySlipIndexResponseDeliverySlips = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   delivery_slip_number: v.pipe(v.string(), v.maxLength(255)),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   delivery_slip_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
   issue_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -44,25 +24,13 @@ export const vDeliverySlipIndexResponseDeliverySlips = v.object({
   payment_status: v.picklist(["settled", "unsettled"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   total_amount: v.number(),
   amount_withholding_tax: v.nullish(v.number()),
   amount_including_tax: v.number(),
   amount_excluding_tax: v.number(),
   amount_tax: v.number(),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_display_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -96,45 +64,20 @@ export const vDeliverySlipRequestLines = v.object({
   section_id: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
 export const vDeliverySlipRequest = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   delivery_slip_number: v.optional(v.pipe(v.string(), v.maxLength(255))),
   branch_no: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
@@ -148,12 +91,7 @@ export const vDeliverySlipRequest = v.object({
   delivery_slip_note: v.optional(v.pipe(v.string(), v.minLength(0), v.maxLength(4000))),
   memo: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(2000))),
   partner_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   partner_code: v.optional(v.string()),
   partner_title: v.picklist(["御中", "様", "(空白)", "（空白）"]),
@@ -178,12 +116,7 @@ export const vDeliverySlipRequest = v.object({
 });
 
 export const vDeliverySlipResponseDeliverySlipLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -201,28 +134,13 @@ export const vDeliverySlipResponseDeliverySlipLines = v.object({
   section_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
@@ -235,28 +153,13 @@ export const vDeliverySlipResponseDeliverySlipTemplate = v.object({
 });
 
 export const vDeliverySlipResponseDeliverySlip = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   delivery_slip_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   delivery_slip_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -269,14 +172,7 @@ export const vDeliverySlipResponseDeliverySlip = v.object({
   payment_status: v.picklist(["settled", "unsettled"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -302,12 +198,7 @@ export const vDeliverySlipResponseDeliverySlip = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -337,12 +228,7 @@ export const vDeliverySlipResponse = v.object({
 });
 
 export const vDeliverySlipShowResponseDeliverySlipLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -355,28 +241,13 @@ export const vDeliverySlipShowResponseDeliverySlipLines = v.object({
 });
 
 export const vDeliverySlipShowResponseDeliverySlip = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   delivery_slip_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   delivery_slip_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -387,14 +258,7 @@ export const vDeliverySlipShowResponseDeliverySlip = v.object({
   payment_status: v.picklist(["settled", "unsettled"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -420,12 +284,7 @@ export const vDeliverySlipShowResponseDeliverySlip = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -457,38 +316,18 @@ export const vDeliverySlipShowResponse = v.object({
 
 export const vInvoiceCancelStatusResponse = v.object({
   invoice: v.object({
-    id: v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     cancel_status: v.picklist(["canceled", "uncanceled"]),
   }),
 });
 
 export const vInvoiceIndexResponseInvoices = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   invoice_number: v.pipe(v.string(), v.maxLength(255)),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   billing_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
   issue_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -501,14 +340,7 @@ export const vInvoiceIndexResponseInvoices = v.object({
   payment_status: v.picklist(["settled", "unsettled", "canceled", "unprocessed", "failed"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   total_amount: v.number(),
   amount_withholding_tax: v.nullish(v.number()),
   amount_including_tax: v.number(),
@@ -517,12 +349,7 @@ export const vInvoiceIndexResponseInvoices = v.object({
   amount_brought_forward: v.nullable(
     v.pipe(v.number(), v.minValue(-999999999999), v.maxValue(999999999999)),
   ),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_display_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -557,45 +384,20 @@ export const vInvoiceRequestLines = v.object({
   section_id: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
 export const vInvoiceRequest = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   invoice_number: v.optional(v.pipe(v.string(), v.maxLength(255))),
   branch_no: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
@@ -612,22 +414,12 @@ export const vInvoiceRequest = v.object({
   withholding_tax_entry_method: v.picklist(["in", "out"]),
   include_amount_brought_forward: v.optional(v.boolean()),
   amount_brought_forward: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(-999999999999)),
-      v.maxValue(BigInt(999999999999)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(-999999999999), v.maxValue(999999999999)),
   ),
   invoice_note: v.optional(v.pipe(v.string(), v.minLength(0), v.maxLength(4000))),
   memo: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(2000))),
   partner_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   partner_code: v.optional(v.string()),
   partner_title: v.picklist(["御中", "様", "(空白)", "（空白）"]),
@@ -654,12 +446,7 @@ export const vInvoiceRequest = v.object({
 });
 
 export const vInvoiceResponseInvoiceLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   sales_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -678,28 +465,13 @@ export const vInvoiceResponseInvoiceLines = v.object({
   section_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
@@ -713,28 +485,13 @@ export const vInvoiceResponseInvoiceTemplate = v.object({
 });
 
 export const vInvoiceResponseInvoice = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   invoice_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   billing_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -749,14 +506,7 @@ export const vInvoiceResponseInvoice = v.object({
   payment_status: v.picklist(["settled", "unsettled", "canceled", "unprocessed", "failed"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -785,12 +535,7 @@ export const vInvoiceResponseInvoice = v.object({
   amount_brought_forward: v.nullable(
     v.pipe(v.number(), v.minValue(-999999999999), v.maxValue(999999999999)),
   ),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -821,12 +566,7 @@ export const vInvoiceResponse = v.object({
 });
 
 export const vInvoiceShowResponseInvoiceLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   sales_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -840,28 +580,13 @@ export const vInvoiceShowResponseInvoiceLines = v.object({
 });
 
 export const vInvoiceShowResponseInvoice = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   invoice_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   billing_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -876,14 +601,7 @@ export const vInvoiceShowResponseInvoice = v.object({
   payment_status: v.picklist(["settled", "unsettled", "canceled", "unprocessed", "failed"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -912,12 +630,7 @@ export const vInvoiceShowResponseInvoice = v.object({
   amount_brought_forward: v.nullable(
     v.pipe(v.number(), v.minValue(-999999999999), v.maxValue(999999999999)),
   ),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -951,38 +664,18 @@ export const vInvoiceShowResponse = v.object({
 
 export const vPaymentNoticeCancelStatusResponse = v.object({
   payment_notice: v.object({
-    id: v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     cancel_status: v.picklist(["canceled", "uncanceled"]),
   }),
 });
 
 export const vPaymentNoticeIndexResponsePaymentNotices = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   payment_notice_number: v.pipe(v.string(), v.maxLength(255)),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   payment_notice_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
   collects_on: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -994,12 +687,7 @@ export const vPaymentNoticeIndexResponsePaymentNotices = v.object({
   amount_including_tax: v.number(),
   amount_excluding_tax: v.number(),
   amount_tax: v.number(),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_display_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -1027,19 +715,9 @@ export const vPaymentNoticeRequestLines = v.object({
 });
 
 export const vPaymentNoticeRequest = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   payment_notice_number: v.optional(v.pipe(v.string(), v.maxLength(255))),
   branch_no: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
@@ -1053,12 +731,7 @@ export const vPaymentNoticeRequest = v.object({
   payment_notice_note: v.optional(v.pipe(v.string(), v.minLength(0), v.maxLength(4000))),
   memo: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(2000))),
   partner_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   partner_code: v.optional(v.string()),
   partner_title: v.picklist(["御中", "様", "(空白)", "（空白）"]),
@@ -1080,12 +753,7 @@ export const vPaymentNoticeRequest = v.object({
 });
 
 export const vPaymentNoticeResponsePaymentNoticeLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   sales_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -1105,28 +773,13 @@ export const vPaymentNoticeResponsePaymentNoticeTemplate = v.object({
 });
 
 export const vPaymentNoticeResponsePaymentNotice = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   payment_notice_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   payment_notice_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -1160,12 +813,7 @@ export const vPaymentNoticeResponsePaymentNotice = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -1195,12 +843,7 @@ export const vPaymentNoticeResponse = v.object({
 });
 
 export const vPaymentNoticeShowResponsePaymentNoticeLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   sales_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -1213,28 +856,13 @@ export const vPaymentNoticeShowResponsePaymentNoticeLines = v.object({
 });
 
 export const vPaymentNoticeShowResponsePaymentNotice = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   payment_notice_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   payment_notice_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -1268,12 +896,7 @@ export const vPaymentNoticeShowResponsePaymentNotice = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -1304,38 +927,18 @@ export const vPaymentNoticeShowResponse = v.object({
 
 export const vPurchaseOrderCancelStatusResponse = v.object({
   purchase_order: v.object({
-    id: v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     cancel_status: v.picklist(["canceled", "uncanceled"]),
   }),
 });
 
 export const vPurchaseOrderIndexResponsePurchaseOrders = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   purchase_order_number: v.pipe(v.string(), v.maxLength(255)),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   purchase_order_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
   issue_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -1345,25 +948,13 @@ export const vPurchaseOrderIndexResponsePurchaseOrders = v.object({
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
   payment_status: v.picklist(["settled", "unsettled"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   total_amount: v.number(),
   amount_withholding_tax: v.nullish(v.number()),
   amount_including_tax: v.number(),
   amount_excluding_tax: v.number(),
   amount_tax: v.number(),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_display_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -1396,45 +987,20 @@ export const vPurchaseOrderRequestLines = v.object({
   section_id: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
 export const vPurchaseOrderRequest = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   purchase_order_number: v.optional(v.pipe(v.string(), v.maxLength(255))),
   branch_no: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
@@ -1452,12 +1018,7 @@ export const vPurchaseOrderRequest = v.object({
   payment_condition: v.optional(v.pipe(v.string(), v.maxLength(256))),
   memo: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(2000))),
   partner_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   partner_code: v.optional(v.string()),
   partner_title: v.picklist(["御中", "様", "(空白)", "（空白）"]),
@@ -1479,12 +1040,7 @@ export const vPurchaseOrderRequest = v.object({
 });
 
 export const vPurchaseOrderResponsePurchaseOrderLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -1502,28 +1058,13 @@ export const vPurchaseOrderResponsePurchaseOrderLines = v.object({
   section_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
@@ -1536,28 +1077,13 @@ export const vPurchaseOrderResponsePurchaseOrderTemplate = v.object({
 });
 
 export const vPurchaseOrderResponsePurchaseOrder = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   purchase_order_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   purchase_order_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -1567,14 +1093,7 @@ export const vPurchaseOrderResponsePurchaseOrder = v.object({
   sending_status: v.picklist(["sent", "unsent"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -1600,12 +1119,7 @@ export const vPurchaseOrderResponsePurchaseOrder = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -1631,12 +1145,7 @@ export const vPurchaseOrderResponse = v.object({
 });
 
 export const vPurchaseOrderShowResponsePurchaseOrderLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -1649,28 +1158,13 @@ export const vPurchaseOrderShowResponsePurchaseOrderLines = v.object({
 });
 
 export const vPurchaseOrderShowResponsePurchaseOrder = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   purchase_order_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   purchase_order_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -1684,14 +1178,7 @@ export const vPurchaseOrderShowResponsePurchaseOrder = v.object({
   sending_status: v.picklist(["sent", "unsent"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -1717,12 +1204,7 @@ export const vPurchaseOrderShowResponsePurchaseOrder = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -1753,38 +1235,18 @@ export const vPurchaseOrderShowResponse = v.object({
 
 export const vQuotationCancelStatusResponse = v.object({
   quotation: v.object({
-    id: v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     cancel_status: v.picklist(["canceled", "uncanceled"]),
   }),
 });
 
 export const vQuotationIndexResponseQuotations = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   quotation_number: v.pipe(v.string(), v.maxLength(255)),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   quotation_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
   expiration_date: v.nullish(
@@ -1798,12 +1260,7 @@ export const vQuotationIndexResponseQuotations = v.object({
   amount_including_tax: v.number(),
   amount_excluding_tax: v.number(),
   amount_tax: v.number(),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_display_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -1832,19 +1289,9 @@ export const vQuotationRequestLines = v.object({
 });
 
 export const vQuotationRequest = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   quotation_number: v.optional(v.pipe(v.string(), v.maxLength(255))),
   branch_no: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
@@ -1862,12 +1309,7 @@ export const vQuotationRequest = v.object({
   quotation_note: v.optional(v.pipe(v.string(), v.minLength(0), v.maxLength(4000))),
   memo: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(2000))),
   partner_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   partner_code: v.optional(v.string()),
   partner_title: v.picklist(["御中", "様", "(空白)", "（空白）"]),
@@ -1892,12 +1334,7 @@ export const vQuotationRequest = v.object({
 });
 
 export const vQuotationResponseQuotationLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -1917,28 +1354,13 @@ export const vQuotationResponseQuotationTemplate = v.object({
 });
 
 export const vQuotationResponseQuotation = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   quotation_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   quotation_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -1976,12 +1398,7 @@ export const vQuotationResponseQuotation = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -2010,12 +1427,7 @@ export const vQuotationResponse = v.object({
 });
 
 export const vQuotationShowResponseQuotationLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2028,28 +1440,13 @@ export const vQuotationShowResponseQuotationLines = v.object({
 });
 
 export const vQuotationShowResponseQuotation = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   quotation_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   quotation_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -2087,12 +1484,7 @@ export const vQuotationShowResponseQuotation = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -2124,38 +1516,18 @@ export const vQuotationShowResponse = v.object({
 
 export const vReceiptCancelStatusResponse = v.object({
   receipt: v.object({
-    id: v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     cancel_status: v.picklist(["canceled", "uncanceled"]),
   }),
 });
 
 export const vReceiptIndexResponseReceipts = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   receipt_number: v.pipe(v.string(), v.maxLength(255)),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   receipt_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
   issue_date: v.nullish(v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/))),
@@ -2164,25 +1536,13 @@ export const vReceiptIndexResponseReceipts = v.object({
   payment_status: v.picklist(["settled", "unsettled"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   total_amount: v.number(),
   amount_withholding_tax: v.nullish(v.number()),
   amount_including_tax: v.number(),
   amount_excluding_tax: v.number(),
   amount_tax: v.number(),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_display_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2215,45 +1575,20 @@ export const vReceiptRequestLines = v.object({
   section_id: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
 export const vReceiptRequest = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   receipt_number: v.optional(v.pipe(v.string(), v.maxLength(255))),
   branch_no: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
@@ -2267,12 +1602,7 @@ export const vReceiptRequest = v.object({
   receipt_note: v.optional(v.pipe(v.string(), v.minLength(0), v.maxLength(4000))),
   memo: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(2000))),
   partner_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   partner_code: v.optional(v.string()),
   partner_title: v.picklist(["御中", "様", "(空白)", "（空白）"]),
@@ -2294,12 +1624,7 @@ export const vReceiptRequest = v.object({
 });
 
 export const vReceiptResponseReceiptLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2317,28 +1642,13 @@ export const vReceiptResponseReceiptLines = v.object({
   section_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2147483647))),
   tag_ids: v.optional(v.array(v.pipe(v.number(), v.integer()))),
   segment_1_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_2_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   segment_3_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
 });
 
@@ -2351,28 +1661,13 @@ export const vReceiptResponseReceiptTemplate = v.object({
 });
 
 export const vReceiptResponseReceipt = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   receipt_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   receipt_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -2383,14 +1678,7 @@ export const vReceiptResponseReceipt = v.object({
   payment_status: v.picklist(["settled", "unsettled"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -2416,12 +1704,7 @@ export const vReceiptResponseReceipt = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -2447,12 +1730,7 @@ export const vReceiptResponse = v.object({
 });
 
 export const vReceiptShowResponseReceiptLines = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   type: v.picklist(["item", "text"]),
   description: v.pipe(v.string(), v.maxLength(255)),
   unit: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2465,28 +1743,13 @@ export const vReceiptShowResponseReceiptLines = v.object({
 });
 
 export const vReceiptShowResponseReceipt = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   receipt_number: v.pipe(v.string(), v.maxLength(255)),
   branch_no: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647))),
   subject: v.pipe(v.string(), v.maxLength(255)),
   template_id: v.optional(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
   template_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   receipt_date: v.pipe(v.string(), v.isoDate(), v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)),
@@ -2497,14 +1760,7 @@ export const vReceiptShowResponseReceipt = v.object({
   payment_status: v.picklist(["settled", "unsettled"]),
   cancel_status: v.picklist(["canceled", "uncanceled"]),
   deal_status: v.picklist(["registered", "unregistered"]),
-  deal_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(BigInt(1)),
-      v.maxValue(BigInt(9223372036854775000)),
-    ),
-  ),
+  deal_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
   tax_entry_method: v.optional(v.picklist(["in", "out"])),
   tax_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
   line_amount_fraction: v.optional(v.picklist(["omit", "round_up", "round"])),
@@ -2530,12 +1786,7 @@ export const vReceiptShowResponseReceipt = v.object({
   amount_including_tax_0: v.nullish(v.number()),
   amount_excluding_tax_0: v.nullish(v.number()),
   amount_tax_0: v.nullish(v.number()),
-  partner_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  partner_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   partner_code: v.nullish(v.string()),
   partner_name: v.optional(v.pipe(v.string(), v.maxLength(255))),
   partner_title: v.optional(v.picklist(["御中", "様", "(空白)"])),
@@ -2625,15 +1876,7 @@ export const vUnauthorizedError = v.object({
 });
 
 export const vDeliverySlipsIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   delivery_slip_number: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   subject: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   partner_ids: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2659,15 +1902,7 @@ export const vDeliverySlipsCreateBody = vDeliverySlipRequest;
 export const vDeliverySlipsCreateResponse = vDeliverySlipResponse;
 
 export const vDeliverySlipsTemplatesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vDeliverySlipsTemplatesIndexResponse = vTemplateIndexResponse;
@@ -2677,15 +1912,7 @@ export const vDeliverySlipsShowPath = v.object({
 });
 
 export const vDeliverySlipsShowQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vDeliverySlipsShowResponse = vDeliverySlipShowResponse;
@@ -2699,12 +1926,7 @@ export const vDeliverySlipsUpdatePath = v.object({
 export const vDeliverySlipsUpdateResponse = vDeliverySlipResponse;
 
 export const vDeliverySlipsCancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vDeliverySlipsCancelPath = v.object({
@@ -2714,12 +1936,7 @@ export const vDeliverySlipsCancelPath = v.object({
 export const vDeliverySlipsCancelResponse = vDeliverySlipCancelStatusResponse;
 
 export const vDeliverySlipsUncancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vDeliverySlipsUncancelPath = v.object({
@@ -2729,15 +1946,7 @@ export const vDeliverySlipsUncancelPath = v.object({
 export const vDeliverySlipsUncancelResponse = vDeliverySlipCancelStatusResponse;
 
 export const vInvoicesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   invoice_number: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   subject: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   partner_ids: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2771,15 +1980,7 @@ export const vInvoicesCreateBody = vInvoiceRequest;
 export const vInvoicesCreateResponse = vInvoiceResponse;
 
 export const vInvoicesTemplatesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vInvoicesTemplatesIndexResponse = vTemplateIndexResponse;
@@ -2789,15 +1990,7 @@ export const vInvoicesShowPath = v.object({
 });
 
 export const vInvoicesShowQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vInvoicesShowResponse = vInvoiceShowResponse;
@@ -2811,12 +2004,7 @@ export const vInvoicesUpdatePath = v.object({
 export const vInvoicesUpdateResponse = vInvoiceResponse;
 
 export const vInvoicesCancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vInvoicesCancelPath = v.object({
@@ -2826,12 +2014,7 @@ export const vInvoicesCancelPath = v.object({
 export const vInvoicesCancelResponse = vInvoiceCancelStatusResponse;
 
 export const vInvoicesUncancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vInvoicesUncancelPath = v.object({
@@ -2841,15 +2024,7 @@ export const vInvoicesUncancelPath = v.object({
 export const vInvoicesUncancelResponse = vInvoiceCancelStatusResponse;
 
 export const vPaymentNoticesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   payment_notice_number: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   subject: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   partner_ids: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2878,15 +2053,7 @@ export const vPaymentNoticesCreateBody = vPaymentNoticeRequest;
 export const vPaymentNoticesCreateResponse = vPaymentNoticeResponse;
 
 export const vPaymentNoticesTemplatesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPaymentNoticesTemplatesIndexResponse = vTemplateIndexResponse;
@@ -2896,15 +2063,7 @@ export const vPaymentNoticesShowPath = v.object({
 });
 
 export const vPaymentNoticesShowQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPaymentNoticesShowResponse = vPaymentNoticeShowResponse;
@@ -2918,12 +2077,7 @@ export const vPaymentNoticesUpdatePath = v.object({
 export const vPaymentNoticesUpdateResponse = vPaymentNoticeResponse;
 
 export const vPaymentNoticesCancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPaymentNoticesCancelPath = v.object({
@@ -2933,12 +2087,7 @@ export const vPaymentNoticesCancelPath = v.object({
 export const vPaymentNoticesCancelResponse = vPaymentNoticeCancelStatusResponse;
 
 export const vPaymentNoticesUncancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPaymentNoticesUncancelPath = v.object({
@@ -2948,15 +2097,7 @@ export const vPaymentNoticesUncancelPath = v.object({
 export const vPaymentNoticesUncancelResponse = vPaymentNoticeCancelStatusResponse;
 
 export const vPurchaseOrdersIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   purchase_order_number: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   subject: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   partner_ids: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -2987,15 +2128,7 @@ export const vPurchaseOrdersCreateBody = vPurchaseOrderRequest;
 export const vPurchaseOrdersCreateResponse = vPurchaseOrderResponse;
 
 export const vPurchaseOrdersTemplatesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPurchaseOrdersTemplatesIndexResponse = vTemplateIndexResponse;
@@ -3005,15 +2138,7 @@ export const vPurchaseOrdersShowPath = v.object({
 });
 
 export const vPurchaseOrdersShowQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPurchaseOrdersShowResponse = vPurchaseOrderShowResponse;
@@ -3027,12 +2152,7 @@ export const vPurchaseOrdersUpdatePath = v.object({
 export const vPurchaseOrdersUpdateResponse = vPurchaseOrderResponse;
 
 export const vPurchaseOrdersCancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPurchaseOrdersCancelPath = v.object({
@@ -3042,12 +2162,7 @@ export const vPurchaseOrdersCancelPath = v.object({
 export const vPurchaseOrdersCancelResponse = vPurchaseOrderCancelStatusResponse;
 
 export const vPurchaseOrdersUncancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vPurchaseOrdersUncancelPath = v.object({
@@ -3057,15 +2172,7 @@ export const vPurchaseOrdersUncancelPath = v.object({
 export const vPurchaseOrdersUncancelResponse = vPurchaseOrderCancelStatusResponse;
 
 export const vQuotationsIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   quotation_number: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   subject: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   partner_ids: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -3095,15 +2202,7 @@ export const vQuotationsCreateBody = vQuotationRequest;
 export const vQuotationsCreateResponse = vQuotationResponse;
 
 export const vQuotationsTemplatesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vQuotationsTemplatesIndexResponse = vTemplateIndexResponse;
@@ -3113,15 +2212,7 @@ export const vQuotationsShowPath = v.object({
 });
 
 export const vQuotationsShowQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vQuotationsShowResponse = vQuotationShowResponse;
@@ -3135,12 +2226,7 @@ export const vQuotationsUpdatePath = v.object({
 export const vQuotationsUpdateResponse = vQuotationResponse;
 
 export const vQuotationsCancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vQuotationsCancelPath = v.object({
@@ -3150,12 +2236,7 @@ export const vQuotationsCancelPath = v.object({
 export const vQuotationsCancelResponse = vQuotationCancelStatusResponse;
 
 export const vQuotationsUncancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vQuotationsUncancelPath = v.object({
@@ -3165,15 +2246,7 @@ export const vQuotationsUncancelPath = v.object({
 export const vQuotationsUncancelResponse = vQuotationCancelStatusResponse;
 
 export const vReceiptsIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   receipt_number: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   subject: v.optional(v.pipe(v.string(), v.minLength(1), v.maxLength(255))),
   partner_ids: v.optional(v.pipe(v.string(), v.maxLength(255))),
@@ -3198,15 +2271,7 @@ export const vReceiptsCreateBody = vReceiptRequest;
 export const vReceiptsCreateResponse = vReceiptResponse;
 
 export const vReceiptsTemplatesIndexQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vReceiptsTemplatesIndexResponse = vTemplateIndexResponse;
@@ -3216,15 +2281,7 @@ export const vReceiptsShowPath = v.object({
 });
 
 export const vReceiptsShowQuery = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vReceiptsShowResponse = vReceiptShowResponse;
@@ -3238,12 +2295,7 @@ export const vReceiptsUpdatePath = v.object({
 export const vReceiptsUpdateResponse = vReceiptResponse;
 
 export const vReceiptsCancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vReceiptsCancelPath = v.object({
@@ -3253,12 +2305,7 @@ export const vReceiptsCancelPath = v.object({
 export const vReceiptsCancelResponse = vReceiptCancelStatusResponse;
 
 export const vReceiptsUncancelBody = v.object({
-  company_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(BigInt(1)),
-    v.maxValue(BigInt(9223372036854775000)),
-  ),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
 export const vReceiptsUncancelPath = v.object({

@@ -52,18 +52,7 @@ export const vApiV1GroupMembershipSerializer = v.object({
   start_date: v.optional(v.pipe(v.string(), v.isoDate())),
   end_date: v.optional(v.pipe(v.string(), v.isoDate())),
   boss_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(
-        BigInt("-9223372036854775808"),
-        "Invalid value: Expected int64 to be >= -9223372036854775808",
-      ),
-      v.maxValue(
-        BigInt("9223372036854775807"),
-        "Invalid value: Expected int64 to be <= 9223372036854775807",
-      ),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   ),
   main_duty: v.optional(v.picklist(["unspecified", "sub_duty", "main_duty"])),
   group_id: v.optional(
@@ -3839,31 +3828,19 @@ export const vApiV1EmployeesGroupMembershipsIndexSerializer = v.object({
   group_memberships: v.array(
     v.object({
       id: v.pipe(
-        v.union([v.number(), v.string(), v.bigint()]),
-        v.transform((x) => BigInt(x)),
-        v.minValue(
-          BigInt("-9223372036854775808"),
-          "Invalid value: Expected int64 to be >= -9223372036854775808",
-        ),
-        v.maxValue(
-          BigInt("9223372036854775807"),
-          "Invalid value: Expected int64 to be <= 9223372036854775807",
-        ),
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
       ),
       start_date: v.pipe(v.string(), v.isoDate()),
       end_date: v.nullable(v.pipe(v.string(), v.isoDate())),
       boss_id: v.nullish(
         v.pipe(
-          v.union([v.number(), v.string(), v.bigint()]),
-          v.transform((x) => BigInt(x)),
-          v.minValue(
-            BigInt("-9223372036854775808"),
-            "Invalid value: Expected int64 to be >= -9223372036854775808",
-          ),
-          v.maxValue(
-            BigInt("9223372036854775807"),
-            "Invalid value: Expected int64 to be <= 9223372036854775807",
-          ),
+          v.number(),
+          v.integer(),
+          v.minValue(-9007199254740991),
+          v.maxValue(9007199254740991),
         ),
       ),
       main_duty: v.picklist(["unspecified", "sub_duty", "main_duty"]),
@@ -3896,18 +3873,7 @@ export const vApiV1EmployeesGroupMembershipsIndexSerializer = v.object({
 });
 
 export const vApiV1AllowanceSerializer = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   company_id: v.pipe(
     v.number(),
     v.integer(),
@@ -3985,32 +3951,10 @@ export const vApiV1AllowanceSerializer = v.object({
   round_type: v.optional(v.picklist(["round", "floor", "ceil"])),
   rate_multiplier: v.nullish(v.number()),
   company_profile_custom_field_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(
-        BigInt("-9223372036854775808"),
-        "Invalid value: Expected int64 to be >= -9223372036854775808",
-      ),
-      v.maxValue(
-        BigInt("9223372036854775807"),
-        "Invalid value: Expected int64 to be <= 9223372036854775807",
-      ),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   ),
   attendance_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(
-        BigInt("-9223372036854775808"),
-        "Invalid value: Expected int64 to be >= -9223372036854775808",
-      ),
-      v.maxValue(
-        BigInt("9223372036854775807"),
-        "Invalid value: Expected int64 to be <= 9223372036854775807",
-      ),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   ),
   is_affect_income_tax: v.boolean(),
   is_affect_employment_insurance: v.boolean(),
@@ -4030,18 +3974,7 @@ export const vApiV1AllowanceResponse = v.object({
 });
 
 export const vApiV1DeductionSerializer = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   company_id: v.pipe(
     v.number(),
     v.integer(),
@@ -4056,18 +3989,7 @@ export const vApiV1DeductionSerializer = v.object({
   amount: v.nullable(v.pipe(v.number(), v.integer())),
   is_affect_income_tax: v.boolean(),
   attendance_tag_id: v.nullish(
-    v.pipe(
-      v.union([v.number(), v.string(), v.bigint()]),
-      v.transform((x) => BigInt(x)),
-      v.minValue(
-        BigInt("-9223372036854775808"),
-        "Invalid value: Expected int64 to be >= -9223372036854775808",
-      ),
-      v.maxValue(
-        BigInt("9223372036854775807"),
-        "Invalid value: Expected int64 to be <= 9223372036854775807",
-      ),
-    ),
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   ),
 });
 
@@ -4116,41 +4038,18 @@ export const vApiV1AllowancesControllerCreateBody = v.object({
 });
 
 export const vApiV1EmployeesAllowanceRuleSerializer = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   employee_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
   ),
   allowance_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
   ),
   allowance_name: v.string(),
   amount: v.nullish(v.pipe(v.number(), v.integer())),
@@ -4165,41 +4064,18 @@ export const vApiV1EmployeesAllowanceRuleSerializer = v.object({
 });
 
 export const vApiV1EmployeesDeductionRuleSerializer = v.object({
-  id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
-  ),
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
   employee_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
   ),
   deduction_id: v.pipe(
-    v.union([v.number(), v.string(), v.bigint()]),
-    v.transform((x) => BigInt(x)),
-    v.minValue(
-      BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -9223372036854775808",
-    ),
-    v.maxValue(
-      BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 9223372036854775807",
-    ),
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
   ),
   deduction_name: v.string(),
   amount: v.optional(v.pipe(v.number(), v.integer())),

@@ -414,11 +414,7 @@ function schemaCommand(apis: ReadonlyArray<ApiDefinition>) {
           errorMode: "ignore",
           typeMode: "input",
           overrideSchema: ({ valibotSchema }) =>
-            valibotSchema.type === "bigint"
-              ? { type: "integer" }
-              : valibotSchema.type === "blob"
-                ? { type: "string", format: "binary" }
-                : undefined,
+            valibotSchema.type === "blob" ? { type: "string", format: "binary" } : undefined,
         }),
       });
     },
