@@ -7937,7 +7937,7 @@ export const vCompanyResponse = v.object({
         v.object({
           id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
           name: v.string(),
-          shortcut: v.nullish(v.pipe(v.string(), v.maxLength(20))),
+          shortcut: v.nullish(v.pipe(v.string(), v.maxLength(255))),
           categories: v.array(v.string()),
         }),
       ),
@@ -8016,7 +8016,7 @@ export const vExpenseApplicationsIndexResponse = v.object({
       id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
       company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
       title: v.string(),
-      issue_date: v.string(),
+      issue_date: v.nullable(v.string()),
       description: v.optional(v.string()),
       total_amount: v.optional(
         v.pipe(
@@ -8239,7 +8239,7 @@ export const vExpenseApplicationResponse = v.object({
     id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     title: v.string(),
-    issue_date: v.string(),
+    issue_date: v.nullable(v.string()),
     description: v.nullish(v.string()),
     total_amount: v.optional(
       v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
@@ -9482,6 +9482,7 @@ export const vPurchaseRequestFormIndexResponse = v.object({
       description: v.nullable(v.string()),
       status: v.picklist(["draft", "active", "deleted"]),
       form_order: v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(1000))),
+      route_setting_count: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
     }),
   ),
 });
@@ -13015,7 +13016,7 @@ export const vDownloadReceiptQuery = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
 });
 
-export const vDownloadReceiptResponse = v.string();
+export const vDownloadReceiptResponse = v.blob();
 
 export const vGetExpenseApplicationsQuery = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
@@ -13624,8 +13625,22 @@ export const vGetUserMatchersResponse = v.object({
       priority: v.pipe(v.number(), v.integer()),
       act: v.picklist([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
       tax_name: v.nullish(v.string()),
-      min_amount: v.nullish(v.pipe(v.number(), v.integer())),
-      max_amount: v.nullish(v.pipe(v.number(), v.integer())),
+      min_amount: v.nullish(
+        v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9007199254740991),
+          v.maxValue(9007199254740991),
+        ),
+      ),
+      max_amount: v.nullish(
+        v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9007199254740991),
+          v.maxValue(9007199254740991),
+        ),
+      ),
       deal_description: v.nullish(v.string()),
       walletable: v.nullish(v.string()),
       transfer_walletable: v.nullish(v.string()),
@@ -13672,8 +13687,12 @@ export const vCreateUserMatcherBody = v.object({
   card_label: v.nullish(v.string()),
   card_label_id: v.nullish(v.pipe(v.number(), v.integer())),
   transfer_walletable: v.nullish(v.string()),
-  min_amount: v.nullish(v.pipe(v.number(), v.integer())),
-  max_amount: v.nullish(v.pipe(v.number(), v.integer())),
+  min_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  max_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
   deal_description: v.nullish(v.string()),
   qualified_invoice_setting: v.optional(
     v.picklist(["non_qualified", "qualified", "depends_on_partner"]),
@@ -13703,8 +13722,12 @@ export const vCreateUserMatcherResponse = v.object({
   tax_name: v.nullish(v.string()),
   tax_code: v.nullish(v.pipe(v.number(), v.integer())),
   suggested_tax_name: v.nullish(v.string()),
-  min_amount: v.nullish(v.pipe(v.number(), v.integer())),
-  max_amount: v.nullish(v.pipe(v.number(), v.integer())),
+  min_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  max_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
   deal_description: v.nullish(v.string()),
   walletable: v.nullish(v.string()),
   transfer_walletable: v.nullish(v.string()),
@@ -13763,8 +13786,12 @@ export const vGetUserMatcherResponse = v.object({
   tax_name: v.nullish(v.string()),
   tax_code: v.nullish(v.pipe(v.number(), v.integer())),
   suggested_tax_name: v.nullish(v.string()),
-  min_amount: v.nullish(v.pipe(v.number(), v.integer())),
-  max_amount: v.nullish(v.pipe(v.number(), v.integer())),
+  min_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  max_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
   deal_description: v.nullish(v.string()),
   walletable: v.nullish(v.string()),
   transfer_walletable: v.nullish(v.string()),
@@ -13807,8 +13834,12 @@ export const vUpdateUserMatcherBody = v.object({
   card_label: v.nullish(v.string()),
   card_label_id: v.nullish(v.pipe(v.number(), v.integer())),
   transfer_walletable: v.nullish(v.string()),
-  min_amount: v.nullish(v.pipe(v.number(), v.integer())),
-  max_amount: v.nullish(v.pipe(v.number(), v.integer())),
+  min_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  max_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
   deal_description: v.nullish(v.string()),
   qualified_invoice_setting: v.nullish(
     v.picklist(["non_qualified", "qualified", "depends_on_partner"]),
@@ -13842,8 +13873,12 @@ export const vUpdateUserMatcherResponse = v.object({
   tax_name: v.nullish(v.string()),
   tax_code: v.nullish(v.pipe(v.number(), v.integer())),
   suggested_tax_name: v.nullish(v.string()),
-  min_amount: v.nullish(v.pipe(v.number(), v.integer())),
-  max_amount: v.nullish(v.pipe(v.number(), v.integer())),
+  min_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  max_amount: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
   deal_description: v.nullish(v.string()),
   walletable: v.nullish(v.string()),
   transfer_walletable: v.nullish(v.string()),
@@ -13994,7 +14029,7 @@ export const vGetTagData = v.object({
 });
 
 export const vUpdateTagData = v.object({
-  body: v.optional(vUpdateTagBody),
+  body: vUpdateTagBody,
   path: vUpdateTagPath,
   query: v.optional(v.never()),
 });
@@ -14006,7 +14041,7 @@ export const vGetSectionsData = v.object({
 });
 
 export const vCreateSectionData = v.object({
-  body: v.optional(vCreateSectionBody),
+  body: vCreateSectionBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14024,7 +14059,7 @@ export const vGetSectionData = v.object({
 });
 
 export const vUpdateSectionData = v.object({
-  body: v.optional(vUpdateSectionBody),
+  body: vUpdateSectionBody,
   path: vUpdateSectionPath,
   query: v.optional(v.never()),
 });
@@ -14066,7 +14101,7 @@ export const vGetDealsData = v.object({
 });
 
 export const vCreateDealData = v.object({
-  body: v.optional(vCreateDealBody),
+  body: vCreateDealBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14084,7 +14119,7 @@ export const vGetDealData = v.object({
 });
 
 export const vUpdateDealData = v.object({
-  body: v.optional(vUpdateDealBody),
+  body: vUpdateDealBody,
   path: vUpdateDealPath,
   query: v.optional(v.never()),
 });
@@ -14132,7 +14167,7 @@ export const vGetManualJournalsData = v.object({
 });
 
 export const vCreateManualJournalData = v.object({
-  body: v.optional(vCreateManualJournalBody),
+  body: vCreateManualJournalBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14150,7 +14185,7 @@ export const vGetManualJournalData = v.object({
 });
 
 export const vUpdateManualJournalData = v.object({
-  body: v.optional(vUpdateManualJournalBody),
+  body: vUpdateManualJournalBody,
   path: vUpdateManualJournalPath,
   query: v.optional(v.never()),
 });
@@ -14198,7 +14233,7 @@ export const vGetItemsData = v.object({
 });
 
 export const vCreateItemData = v.object({
-  body: v.optional(vCreateItemBody),
+  body: vCreateItemBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14216,13 +14251,13 @@ export const vGetItemData = v.object({
 });
 
 export const vUpdateItemData = v.object({
-  body: v.optional(vUpdateItemBody),
+  body: vUpdateItemBody,
   path: vUpdateItemPath,
   query: v.optional(v.never()),
 });
 
 export const vApiV1ItemsUpsertByCodeData = v.object({
-  body: v.optional(vApiV1ItemsUpsertByCodeBody),
+  body: vApiV1ItemsUpsertByCodeBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14246,7 +14281,7 @@ export const vGetWalletablesData = v.object({
 });
 
 export const vCreateWalletableData = v.object({
-  body: v.optional(vCreateWalletableBody),
+  body: vCreateWalletableBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14264,7 +14299,7 @@ export const vGetWalletableData = v.object({
 });
 
 export const vUpdateWalletableData = v.object({
-  body: v.optional(vUpdateWalletableBody),
+  body: vUpdateWalletableBody,
   path: vUpdateWalletablePath,
   query: v.optional(v.never()),
 });
@@ -14288,7 +14323,7 @@ export const vGetTransfersData = v.object({
 });
 
 export const vCreateTransferData = v.object({
-  body: v.optional(vCreateTransferBody),
+  body: vCreateTransferBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14318,7 +14353,7 @@ export const vGetWalletTxnsData = v.object({
 });
 
 export const vCreateWalletTxnData = v.object({
-  body: v.optional(vCreateWalletTxnBody),
+  body: vCreateWalletTxnBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14546,7 +14581,7 @@ export const vGetExpenseApplicationsData = v.object({
 });
 
 export const vCreateExpenseApplicationData = v.object({
-  body: v.optional(vCreateExpenseApplicationBody),
+  body: vCreateExpenseApplicationBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14564,7 +14599,7 @@ export const vGetExpenseApplicationData = v.object({
 });
 
 export const vUpdateExpenseApplicationData = v.object({
-  body: v.optional(vUpdateExpenseApplicationBody),
+  body: vUpdateExpenseApplicationBody,
   path: vUpdateExpenseApplicationPath,
   query: v.optional(v.never()),
 });
@@ -14666,7 +14701,7 @@ export const vGetPaymentRequestsData = v.object({
 });
 
 export const vCreatePaymentRequestData = v.object({
-  body: v.optional(vCreatePaymentRequestBody),
+  body: vCreatePaymentRequestBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });
@@ -14684,7 +14719,7 @@ export const vGetPaymentRequestData = v.object({
 });
 
 export const vUpdatePaymentRequestData = v.object({
-  body: v.optional(vUpdatePaymentRequestBody),
+  body: vUpdatePaymentRequestBody,
   path: vUpdatePaymentRequestPath,
   query: v.optional(v.never()),
 });
@@ -14702,7 +14737,7 @@ export const vGetApprovalRequestsData = v.object({
 });
 
 export const vCreateApprovalRequestData = v.object({
-  body: v.optional(vCreateApprovalRequestBody),
+  body: vCreateApprovalRequestBody,
   path: v.optional(v.never()),
   query: v.optional(v.never()),
 });

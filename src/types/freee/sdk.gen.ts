@@ -782,15 +782,15 @@ export const getSections = <ThrowOnError extends boolean = true>(
   });
 
 export const createSection = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateSectionData, ThrowOnError>,
+  options: Options<CreateSectionData, ThrowOnError>,
 ): RequestResult<CreateSectionResponses, CreateSectionErrors, ThrowOnError> =>
-  (options?.client ?? client).post<CreateSectionResponses, CreateSectionErrors, ThrowOnError>({
+  (options.client ?? client).post<CreateSectionResponses, CreateSectionErrors, ThrowOnError>({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/sections",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -892,15 +892,15 @@ export const getDeals = <ThrowOnError extends boolean = true>(
   });
 
 export const createDeal = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateDealData, ThrowOnError>,
+  options: Options<CreateDealData, ThrowOnError>,
 ): RequestResult<CreateDealResponses, CreateDealErrors, ThrowOnError> =>
-  (options?.client ?? client).post<CreateDealResponses, CreateDealErrors, ThrowOnError>({
+  (options.client ?? client).post<CreateDealResponses, CreateDealErrors, ThrowOnError>({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/deals",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -1027,9 +1027,9 @@ export const getManualJournals = <ThrowOnError extends boolean = true>(
   );
 
 export const createManualJournal = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateManualJournalData, ThrowOnError>,
+  options: Options<CreateManualJournalData, ThrowOnError>,
 ): RequestResult<CreateManualJournalResponses, CreateManualJournalErrors, ThrowOnError> =>
-  (options?.client ?? client).post<
+  (options.client ?? client).post<
     CreateManualJournalResponses,
     CreateManualJournalErrors,
     ThrowOnError
@@ -1039,7 +1039,7 @@ export const createManualJournal = <ThrowOnError extends boolean = true>(
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -1154,15 +1154,15 @@ export const getItems = <ThrowOnError extends boolean = true>(
   });
 
 export const createItem = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateItemData, ThrowOnError>,
+  options: Options<CreateItemData, ThrowOnError>,
 ): RequestResult<CreateItemResponses, CreateItemErrors, ThrowOnError> =>
-  (options?.client ?? client).post<CreateItemResponses, CreateItemErrors, ThrowOnError>({
+  (options.client ?? client).post<CreateItemResponses, CreateItemErrors, ThrowOnError>({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/items",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -1198,9 +1198,9 @@ export const updateItem = <ThrowOnError extends boolean = true>(
   });
 
 export const apiV1Items_upsertByCode = <ThrowOnError extends boolean = true>(
-  options?: Options<ApiV1ItemsUpsertByCodeData, ThrowOnError>,
+  options: Options<ApiV1ItemsUpsertByCodeData, ThrowOnError>,
 ): RequestResult<ApiV1ItemsUpsertByCodeResponses, ApiV1ItemsUpsertByCodeErrors, ThrowOnError> =>
-  (options?.client ?? client).put<
+  (options.client ?? client).put<
     ApiV1ItemsUpsertByCodeResponses,
     ApiV1ItemsUpsertByCodeErrors,
     ThrowOnError
@@ -1210,7 +1210,7 @@ export const apiV1Items_upsertByCode = <ThrowOnError extends boolean = true>(
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -1244,19 +1244,17 @@ export const getWalletables = <ThrowOnError extends boolean = true>(
   });
 
 export const createWalletable = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateWalletableData, ThrowOnError>,
+  options: Options<CreateWalletableData, ThrowOnError>,
 ): RequestResult<CreateWalletableResponses, CreateWalletableErrors, ThrowOnError> =>
-  (options?.client ?? client).post<CreateWalletableResponses, CreateWalletableErrors, ThrowOnError>(
-    {
-      security: [{ scheme: "bearer", type: "http" }],
-      url: "/api/1/walletables",
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...options?.headers,
-      },
+  (options.client ?? client).post<CreateWalletableResponses, CreateWalletableErrors, ThrowOnError>({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/walletables",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
     },
-  );
+  });
 
 export const destroyWalletable = <ThrowOnError extends boolean = true>(
   options: Options<DestroyWalletableData, ThrowOnError>,
@@ -1321,15 +1319,15 @@ export const getTransfers = <ThrowOnError extends boolean = true>(
   });
 
 export const createTransfer = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateTransferData, ThrowOnError>,
+  options: Options<CreateTransferData, ThrowOnError>,
 ): RequestResult<CreateTransferResponses, CreateTransferErrors, ThrowOnError> =>
-  (options?.client ?? client).post<CreateTransferResponses, CreateTransferErrors, ThrowOnError>({
+  (options.client ?? client).post<CreateTransferResponses, CreateTransferErrors, ThrowOnError>({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/transfers",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -1374,15 +1372,15 @@ export const getWalletTxns = <ThrowOnError extends boolean = true>(
   });
 
 export const createWalletTxn = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateWalletTxnData, ThrowOnError>,
+  options: Options<CreateWalletTxnData, ThrowOnError>,
 ): RequestResult<CreateWalletTxnResponses, CreateWalletTxnErrors, ThrowOnError> =>
-  (options?.client ?? client).post<CreateWalletTxnResponses, CreateWalletTxnErrors, ThrowOnError>({
+  (options.client ?? client).post<CreateWalletTxnResponses, CreateWalletTxnErrors, ThrowOnError>({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/wallet_txns",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -1847,9 +1845,9 @@ export const getExpenseApplications = <ThrowOnError extends boolean = true>(
   });
 
 export const createExpenseApplication = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateExpenseApplicationData, ThrowOnError>,
+  options: Options<CreateExpenseApplicationData, ThrowOnError>,
 ): RequestResult<CreateExpenseApplicationResponses, CreateExpenseApplicationErrors, ThrowOnError> =>
-  (options?.client ?? client).post<
+  (options.client ?? client).post<
     CreateExpenseApplicationResponses,
     CreateExpenseApplicationErrors,
     ThrowOnError
@@ -1859,7 +1857,7 @@ export const createExpenseApplication = <ThrowOnError extends boolean = true>(
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -2213,9 +2211,9 @@ export const getPaymentRequests = <ThrowOnError extends boolean = true>(
   });
 
 export const createPaymentRequest = <ThrowOnError extends boolean = true>(
-  options?: Options<CreatePaymentRequestData, ThrowOnError>,
+  options: Options<CreatePaymentRequestData, ThrowOnError>,
 ): RequestResult<CreatePaymentRequestResponses, CreatePaymentRequestErrors, ThrowOnError> =>
-  (options?.client ?? client).post<
+  (options.client ?? client).post<
     CreatePaymentRequestResponses,
     CreatePaymentRequestErrors,
     ThrowOnError
@@ -2225,7 +2223,7 @@ export const createPaymentRequest = <ThrowOnError extends boolean = true>(
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
@@ -2305,9 +2303,9 @@ export const getApprovalRequests = <ThrowOnError extends boolean = true>(
   });
 
 export const createApprovalRequest = <ThrowOnError extends boolean = true>(
-  options?: Options<CreateApprovalRequestData, ThrowOnError>,
+  options: Options<CreateApprovalRequestData, ThrowOnError>,
 ): RequestResult<CreateApprovalRequestResponses, CreateApprovalRequestErrors, ThrowOnError> =>
-  (options?.client ?? client).post<
+  (options.client ?? client).post<
     CreateApprovalRequestResponses,
     CreateApprovalRequestErrors,
     ThrowOnError
@@ -2317,7 +2315,7 @@ export const createApprovalRequest = <ThrowOnError extends boolean = true>(
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
