@@ -372,7 +372,7 @@ function commandTree({ name, description, baseUrl, commands }: ApiDefinition) {
   const build = (groupName: string, groupDescription: string, tree: Tree): SubCommandable => {
     const subCommands: Record<string, SubCommandable> = Object.fromEntries(tree.commands);
     for (const [childName, child] of tree.groups) {
-      if (childName in subCommands)
+      if (Object.hasOwn(subCommands, childName))
         throw new Error(`Command and group share the name ${childName}`);
       subCommands[childName] = build(childName, childName.replace(/-/g, " "), child);
     }

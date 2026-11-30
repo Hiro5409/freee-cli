@@ -35,9 +35,13 @@ describe("CLI integration", () => {
     expect(stdout).toContain("freee");
     expect(stdout).toContain("auth");
     expect(stdout).toContain("setup");
-    expect(stdout).toContain("accounting");
-    expect(stdout).toContain("invoice");
-    expect(stdout).toContain("hr");
+    for (const [name, api] of [
+      ["accounting", "Accounting"],
+      ["iv", "Invoice"],
+      ["hr", "HR"],
+    ]) {
+      expect(stdout).toMatch(new RegExp(`^ +${name} +freee ${api} API$`, "m"));
+    }
     expect(stdout).toContain("schema");
     expect(stdout).toContain("freee setup");
   });

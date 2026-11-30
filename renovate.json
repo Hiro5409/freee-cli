@@ -3,12 +3,6 @@
   "extends": ["github>Hiro5409/renovate-config"],
   "packageRules": [
     {
-      "description": "gunshi 1.0.0-rc.13 rejects a sub-command named after its parent, which `freee invoice invoice` is, so approve its update once that command is renamed.",
-      "matchPackageNames": ["gunshi"],
-      "groupName": null,
-      "dependencyDashboardApproval": true
-    },
-    {
       "description": "Keep the TypeScript 7-compatible OpenAPI generator on its prerelease channel and require review before opening an update PR.",
       "matchPackageNames": ["@hey-api/openapi-ts"],
       "groupName": null,

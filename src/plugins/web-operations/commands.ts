@@ -17,7 +17,7 @@ export const invoiceRegisterDealCommand = define({
           min: 1,
           max: Number.MAX_SAFE_INTEGER,
           description:
-            "Invoice ID from freee invoice invoice list --deal-status unregistered --cancel-status uncanceled",
+            "Invoice ID from freee iv invoice list --deal-status unregistered --cancel-status uncanceled",
         }),
       ),
     }),
@@ -36,7 +36,7 @@ export const invoiceSetSendingStatusCommand = define({
         integer({
           min: 1,
           max: Number.MAX_SAFE_INTEGER,
-          description: "Invoice ID from freee invoice invoice list or freee invoice invoice show",
+          description: "Invoice ID from freee iv invoice list or freee iv invoice show",
         }),
       ),
       status: required(

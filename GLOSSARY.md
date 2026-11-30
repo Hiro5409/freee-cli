@@ -1,6 +1,6 @@
 # freee CLI
 
-The CLI operates on freee accounting and HR resources within a selected company.
+The CLI operates on freee accounting, invoice, and HR resources within a selected company.
 
 ## Language
 
@@ -19,6 +19,10 @@ _Avoid_: Profile, Company
 **Browser session**:
 An authenticated browser context that can access a Company through the freee Web product.
 _Avoid_: Profile, API token
+
+**Invoice API**:
+The freee API for quotations, invoices, delivery slips, and other business documents. Its commands are `freee iv`, after its path `/iv`, because `invoice` is one of its resources.
+_Avoid_: invoice, for the API as a whole
 
 **Wallet transaction**:
 An entry in a freee bank, card, or wallet account awaiting or recording bookkeeping treatment. It is distinct from the accounting transaction it may be linked to.

@@ -52,7 +52,7 @@ const commands = {
       commands: accountingCommands,
     },
     {
-      name: "invoice",
+      name: "iv",
       description: "freee Invoice API",
       baseUrl: invoiceClient.getConfig().baseUrl ?? "",
       commands: invoiceCommands,

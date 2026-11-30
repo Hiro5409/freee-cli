@@ -22,12 +22,12 @@ freee-cli therefore exposes small freee operations rather than application-speci
 
 ## Generated from official schemas
 
-Every operation in freee's [OpenAPI schemas](https://github.com/freee/freee-api-schema) for the Accounting, Invoice, and HR APIs is a command named `freee <api> <resource> <action>`.
+Every operation in freee's [OpenAPI schemas](https://github.com/freee/freee-api-schema) for the Accounting, Invoice, and HR APIs is a command named `freee <api> <resource> <action>`, where `<api>` is `accounting`, `iv` (Invoice, named after its URL `https://api.freee.co.jp/iv`), or `hr`.
 
 ```bash
 freee accounting deal list --start-issue-date 2026-08-01 --end-issue-date 2026-08-31 --all
 freee accounting manual-journal create --body '{"issue_date":"2026-08-01","details":[{"entry_side":"debit","account_item_id":101,"tax_code":0,"amount":1000},{"entry_side":"credit","account_item_id":102,"tax_code":0,"amount":1000}]}'
-freee invoice quotation cancel --id 7
+freee iv quotation cancel --id 7
 freee hr employee bank-account-rule show --employee-id 3 --year 2026 --month 8
 ```
 

@@ -14,5 +14,8 @@ export function commandGroup(
   description: string,
   subCommands: Record<string, SubCommandable>,
 ) {
+  if (Object.hasOwn(subCommands, name)) {
+    throw new Error(`Command group ${name} has a sub-command with its own name`);
+  }
   return define({ name, description, subCommands, run: requireSubcommand });
 }

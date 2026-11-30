@@ -27,7 +27,7 @@ const subCommands = apiCommands([
     baseUrl: "https://a.test",
     commands: accounting,
   },
-  { name: "invoice", description: "Invoice", baseUrl: "https://a.test/iv", commands: invoice },
+  { name: "iv", description: "Invoice", baseUrl: "https://a.test/iv", commands: invoice },
   { name: "hr", description: "HR", baseUrl: "https://a.test/hr", commands: hr },
 ]);
 
@@ -118,7 +118,7 @@ describe("generated API commands", () => {
       ]),
     ).toMatchObject({ url: "https://a.test/api/1/partners/code/A%2FB%20C" });
     expect(
-      await preview(["invoice", "invoice", "show", "--company-id", "3", "--id", "2"]),
+      await preview(["iv", "invoice", "show", "--company-id", "3", "--id", "2"]),
     ).toMatchObject({ url: "https://a.test/iv/invoices/2" });
   });
 

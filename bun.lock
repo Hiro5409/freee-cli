@@ -7,7 +7,7 @@
       "dependencies": {
         "@clack/prompts": "^1.9.0",
         "@valibot/to-json-schema": "^1.8.0",
-        "gunshi": "1.0.0-rc.11",
+        "gunshi": "1.0.0-rc.13",
         "ky": "2.2.0",
         "valibot": "^1.5.0",
       },
@@ -288,7 +288,7 @@
 
     "giget": ["giget@3.3.1", "", { "bin": { "giget": "dist/cli.mjs" } }, "sha512-r+mvuDjrjMpsdw46Kmeydb8bdHm7wOKw8wNBtTndkjbPjgAp5oUJUxRE76wZFknxIPokfWvep2qSXK37aXE6zg=="],
 
-    "gunshi": ["gunshi@1.0.0-rc.11", "", {}, "sha512-vmvE6jBQC18bvBN1ykXhDiasTN3c+8PTl/avxn68iARXyiaoDez0M9DqAcFHd0aZa3X0MNHPpVRMlelF+H+eAA=="],
+    "gunshi": ["gunshi@1.0.0-rc.13", "", {}, "sha512-lwf4PoTV9eCEYOnZuL4YTG3gbmdA109u26TKNWOyRv5s/Db3vODZ7pfuxRPfRakHAzpm/eNYR7K1rUo9LCTCCw=="],
 
     "headers-polyfill": ["headers-polyfill@5.0.1", "", { "dependencies": { "@types/set-cookie-parser": "^2.4.10", "set-cookie-parser": "^3.0.1" } }, "sha512-1TJ6Fih/b8h5TIcv+1+Hw0PDQWJTKDKzFZzcKOiW1wJza3XoAQlkCuXLbymPYB8+ZQyw8mHvdw560e8zVFIWyA=="],
 
