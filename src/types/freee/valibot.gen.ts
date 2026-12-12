@@ -868,6 +868,9 @@ export const vExpenseApplicationCreateParams = v.object({
   approver_id: v.optional(
     v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
+  applicant_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  ),
   applicant_group_id: v.nullish(
     v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   ),
@@ -8557,15 +8560,15 @@ export const vPaymentRequestResponse = v.object({
     ),
     partner_code: v.nullish(v.string()),
     partner_name: v.nullable(v.string()),
-    bank_name: v.string(),
-    bank_name_kana: v.string(),
-    bank_code: v.string(),
-    branch_name: v.string(),
-    branch_kana: v.string(),
-    branch_code: v.string(),
+    bank_name: v.nullable(v.string()),
+    bank_name_kana: v.nullable(v.string()),
+    bank_code: v.nullable(v.string()),
+    branch_name: v.nullable(v.string()),
+    branch_kana: v.nullable(v.string()),
+    branch_code: v.nullable(v.string()),
     account_type: v.picklist(["ordinary", "checking", "earmarked", "savings", "other"]),
-    account_number: v.string(),
-    account_name: v.string(),
+    account_number: v.nullable(v.string()),
+    account_name: v.nullable(v.string()),
     qualified_invoice_status: v.optional(v.picklist(["qualified", "not_qualified", "unspecified"])),
   }),
 });
@@ -9155,10 +9158,10 @@ export const vApprovalRequestResponse = v.object({
             ),
           ),
           max_amount: v.nullish(
-            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(9007199254740991)),
           ),
           min_amount: v.nullish(
-            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(9007199254740991)),
           ),
         }),
       ),
@@ -9230,10 +9233,10 @@ export const vApprovalRequestFormResponse = v.object({
             ),
           ),
           max_amount: v.nullish(
-            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(9007199254740991)),
           ),
           min_amount: v.nullish(
-            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(9007199254740991)),
           ),
         }),
       ),
@@ -9468,6 +9471,13 @@ export const vPurchaseRequestDetailResponse = v.object({
         ),
         is_force_action: v.optional(v.boolean()),
         status: v.optional(v.string()),
+      }),
+    ),
+    approval_flow_logs: v.array(
+      v.object({
+        action: v.picklist(["apply", "approve", "force_approve", "cancel", "reject", "feedback"]),
+        user_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+        updated_at: v.string(),
       }),
     ),
   }),
