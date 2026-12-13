@@ -347,6 +347,7 @@ export type ExpenseApplicationCreateParams = {
   }>;
   approval_flow_route_id?: number;
   approver_id?: number;
+  applicant_id?: number | null;
   applicant_group_id?: number | null;
   approval_flow_group_id?: number | null;
   draft?: boolean;
@@ -3773,15 +3774,15 @@ export type PaymentRequestResponse = {
     partner_id: number | null;
     partner_code?: string | null;
     partner_name: string | null;
-    bank_name: string;
-    bank_name_kana: string;
-    bank_code: string;
-    branch_name: string;
-    branch_kana: string;
-    branch_code: string;
+    bank_name: string | null;
+    bank_name_kana: string | null;
+    bank_code: string | null;
+    branch_name: string | null;
+    branch_kana: string | null;
+    branch_code: string | null;
     account_type: "ordinary" | "checking" | "earmarked" | "savings" | "other";
-    account_number: string;
-    account_name: string;
+    account_number: string | null;
+    account_name: string | null;
     qualified_invoice_status?: "qualified" | "not_qualified" | "unspecified";
   };
 };
@@ -4365,6 +4366,11 @@ export type PurchaseRequestDetailResponse = {
       user_id?: number;
       is_force_action?: boolean;
       status?: string;
+    }>;
+    approval_flow_logs: Array<{
+      action: "apply" | "approve" | "force_approve" | "cancel" | "reject" | "feedback";
+      user_id: number;
+      updated_at: string;
     }>;
   };
 };

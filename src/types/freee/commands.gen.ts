@@ -7187,6 +7187,11 @@ export const commands = [
           type: "integer",
         },
         {
+          name: "applicant_id",
+          required: false,
+          type: "unknown",
+        },
+        {
           name: "applicant_group_id",
           required: false,
           type: "unknown",
