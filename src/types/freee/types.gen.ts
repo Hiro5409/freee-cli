@@ -299,6 +299,61 @@ export type WalletTxnTransferChargeLine = {
   segment_3_tag_id?: number | null;
 };
 
+export type BizAllocation = {
+  id: number;
+  company_id: number;
+  fiscal_year: number;
+  account_item_id: number;
+  item_id: number | null;
+  business_use_rate: number;
+  total_amount: number;
+  business_use_amount: number;
+  owner_drawing_amount: number;
+  recalculated_owner_drawing_amount: number;
+  unposted_owner_drawing_amount: number;
+  unposted_owner_drawing_vat: number;
+  needs_recalculate: boolean;
+};
+
+export type BizAllocationsResponse = {
+  data: Array<{
+    id: number;
+    company_id: number;
+    fiscal_year: number;
+    account_item_id: number;
+    item_id: number | null;
+    business_use_rate: number;
+    total_amount: number;
+    business_use_amount: number;
+    owner_drawing_amount: number;
+    recalculated_owner_drawing_amount: number;
+    unposted_owner_drawing_amount: number;
+    unposted_owner_drawing_vat: number;
+    needs_recalculate: boolean;
+  }>;
+};
+
+export type BizAllocationCreateParams = {
+  company_id: number;
+  fiscal_year: number;
+  account_item_id: number;
+  item_id?: number | null;
+  business_use_rate: number;
+};
+
+export type BizAllocationUpdateParams = {
+  company_id: number;
+  fiscal_year: number;
+  account_item_id?: number;
+  item_id?: number | null;
+  business_use_rate?: number;
+};
+
+export type BizAllocationDealsCreateParams = {
+  company_id: number;
+  fiscal_year: number;
+};
+
 export type ExpenseApplicationCreateParams = {
   company_id: number;
   title: string;
@@ -3943,6 +3998,91 @@ export type RenewUpdateParams = {
   }>;
 };
 
+export type DealRenewsBulkCreateParams = {
+  company_id: number;
+  renew_target_id: number;
+  renews: Array<DealRenewsBulkRenewForCreate>;
+};
+
+export type DealRenewsBulkUpdateParams = {
+  company_id: number;
+  renews: Array<DealRenewsBulkRenewForUpdate>;
+};
+
+export type DealRenewsBulkDeleteParams = {
+  company_id: number;
+  renew_ids: Array<number>;
+};
+
+export type DealRenewsBulkResponse = {
+  data: Array<DealRenewsBulkRenew>;
+};
+
+export type DealRenewsBulkRenewForCreate = {
+  update_date: string;
+  details: Array<DealRenewsBulkRenewDetailForCreate>;
+};
+
+export type DealRenewsBulkRenewDetailForCreate = {
+  account_item_id: number;
+  tax_code: number;
+  amount: number;
+  vat?: number | null;
+  partner_id?: number | null;
+  item_id?: number | null;
+  section_id?: number | null;
+  segment_1_tag_id?: number | null;
+  segment_2_tag_id?: number | null;
+  segment_3_tag_id?: number | null;
+  tag_ids?: Array<number> | null;
+  description?: string | null;
+};
+
+export type DealRenewsBulkRenewForUpdate = {
+  id: number;
+  details: Array<DealRenewsBulkRenewDetailForUpdate>;
+};
+
+export type DealRenewsBulkRenewDetailForUpdate = {
+  id: number;
+  account_item_id: number;
+  tax_code: number;
+  vat?: number | null;
+  partner_id?: number | null;
+  item_id?: number | null;
+  section_id?: number | null;
+  segment_1_tag_id?: number | null;
+  segment_2_tag_id?: number | null;
+  segment_3_tag_id?: number | null;
+  tag_ids?: Array<number> | null;
+  description?: string | null;
+};
+
+export type DealRenewsBulkRenew = {
+  id: number;
+  update_date: string;
+  renew_target_id: number;
+  renew_target_type: "detail" | "renew";
+  details: Array<DealRenewsBulkRenewDetail>;
+};
+
+export type DealRenewsBulkRenewDetail = {
+  id: number;
+  entry_side: "debit" | "credit";
+  account_item_id: number;
+  tax_code: number;
+  amount: number;
+  vat: number;
+  partner_id: number | null;
+  item_id: number | null;
+  section_id: number | null;
+  segment_1_tag_id: number | null;
+  segment_2_tag_id: number | null;
+  segment_3_tag_id: number | null;
+  tag_ids: Array<number>;
+  description: string | null;
+};
+
 export type ExpenseApplicationLineTemplateParams = {
   company_id: number;
   name: string;
@@ -4309,6 +4449,7 @@ export type PurchaseRequestDetailResponse = {
     default_route_src_id?: number | null;
     from_resubmission_purchase_request_id?: number | null;
     to_resubmission_purchase_request_id?: number | null;
+    receipt_ids: Array<number>;
     purchase_request_lines: Array<{
       id: number;
       purchase_request_id: number;
@@ -6256,6 +6397,92 @@ export type UpdateDealRenewResponses = {
 };
 
 export type UpdateDealRenewResponse = UpdateDealRenewResponses[keyof UpdateDealRenewResponses];
+
+export type BulkCreateDealRenewsData = {
+  body: DealRenewsBulkCreateParams;
+  path: {
+    id: number;
+  };
+  query?: never;
+  url: "/api/1/deals/{id}/renews/bulk_create";
+};
+
+export type BulkCreateDealRenewsErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  404: BadRequestNotFoundError;
+  409: ConflictError;
+  500: InternalServerError;
+  503: ServiceUnavailableError;
+};
+
+export type BulkCreateDealRenewsError =
+  BulkCreateDealRenewsErrors[keyof BulkCreateDealRenewsErrors];
+
+export type BulkCreateDealRenewsResponses = {
+  201: DealRenewsBulkResponse;
+};
+
+export type BulkCreateDealRenewsResponse =
+  BulkCreateDealRenewsResponses[keyof BulkCreateDealRenewsResponses];
+
+export type BulkUpdateDealRenewsData = {
+  body: DealRenewsBulkUpdateParams;
+  path: {
+    id: number;
+  };
+  query?: never;
+  url: "/api/1/deals/{id}/renews/bulk_update";
+};
+
+export type BulkUpdateDealRenewsErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  404: BadRequestNotFoundError;
+  409: ConflictError;
+  500: InternalServerError;
+  503: ServiceUnavailableError;
+};
+
+export type BulkUpdateDealRenewsError =
+  BulkUpdateDealRenewsErrors[keyof BulkUpdateDealRenewsErrors];
+
+export type BulkUpdateDealRenewsResponses = {
+  200: DealRenewsBulkResponse;
+};
+
+export type BulkUpdateDealRenewsResponse =
+  BulkUpdateDealRenewsResponses[keyof BulkUpdateDealRenewsResponses];
+
+export type BulkDeleteDealRenewsData = {
+  body: DealRenewsBulkDeleteParams;
+  path: {
+    id: number;
+  };
+  query?: never;
+  url: "/api/1/deals/{id}/renews/bulk_delete";
+};
+
+export type BulkDeleteDealRenewsErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  404: BadRequestNotFoundError;
+  409: ConflictError;
+  500: InternalServerError;
+};
+
+export type BulkDeleteDealRenewsError =
+  BulkDeleteDealRenewsErrors[keyof BulkDeleteDealRenewsErrors];
+
+export type BulkDeleteDealRenewsResponses = {
+  204: void;
+};
+
+export type BulkDeleteDealRenewsResponse =
+  BulkDeleteDealRenewsResponses[keyof BulkDeleteDealRenewsResponses];
 
 export type CreateDealPaymentData = {
   body: PaymentParams;
@@ -10685,3 +10912,140 @@ export type ApplyUserMatchersError = ApplyUserMatchersErrors[keyof ApplyUserMatc
 export type ApplyUserMatchersResponses = {
   200: unknown;
 };
+
+export type GetBizAllocationsData = {
+  body?: never;
+  path?: never;
+  query: {
+    company_id: number;
+    fiscal_year: number;
+  };
+  url: "/api/1/biz_allocations";
+};
+
+export type GetBizAllocationsErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  500: InternalServerError;
+};
+
+export type GetBizAllocationsError = GetBizAllocationsErrors[keyof GetBizAllocationsErrors];
+
+export type GetBizAllocationsResponses = {
+  200: BizAllocationsResponse;
+};
+
+export type GetBizAllocationsResponse =
+  GetBizAllocationsResponses[keyof GetBizAllocationsResponses];
+
+export type CreateBizAllocationData = {
+  body: BizAllocationCreateParams;
+  path?: never;
+  query?: never;
+  url: "/api/1/biz_allocations";
+};
+
+export type CreateBizAllocationErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  409: ConflictError;
+  500: InternalServerError;
+  503: ServiceUnavailableError;
+};
+
+export type CreateBizAllocationError = CreateBizAllocationErrors[keyof CreateBizAllocationErrors];
+
+export type CreateBizAllocationResponses = {
+  201: BizAllocation;
+};
+
+export type CreateBizAllocationResponse =
+  CreateBizAllocationResponses[keyof CreateBizAllocationResponses];
+
+export type CreateBizAllocationDealsData = {
+  body: BizAllocationDealsCreateParams;
+  path?: never;
+  query?: never;
+  url: "/api/1/biz_allocations/deals";
+};
+
+export type CreateBizAllocationDealsErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  409: ConflictError;
+  500: InternalServerError;
+  503: ServiceUnavailableError;
+};
+
+export type CreateBizAllocationDealsError =
+  CreateBizAllocationDealsErrors[keyof CreateBizAllocationDealsErrors];
+
+export type CreateBizAllocationDealsResponses = {
+  200: BizAllocationsResponse;
+};
+
+export type CreateBizAllocationDealsResponse =
+  CreateBizAllocationDealsResponses[keyof CreateBizAllocationDealsResponses];
+
+export type DestroyBizAllocationData = {
+  body?: never;
+  path: {
+    id: number;
+  };
+  query: {
+    company_id: number;
+    fiscal_year: number;
+  };
+  url: "/api/1/biz_allocations/{id}";
+};
+
+export type DestroyBizAllocationErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  404: BadRequestNotFoundError;
+  409: ConflictError;
+  500: InternalServerError;
+  503: ServiceUnavailableError;
+};
+
+export type DestroyBizAllocationError =
+  DestroyBizAllocationErrors[keyof DestroyBizAllocationErrors];
+
+export type DestroyBizAllocationResponses = {
+  204: void;
+};
+
+export type DestroyBizAllocationResponse =
+  DestroyBizAllocationResponses[keyof DestroyBizAllocationResponses];
+
+export type UpdateBizAllocationData = {
+  body: BizAllocationUpdateParams;
+  path: {
+    id: number;
+  };
+  query?: never;
+  url: "/api/1/biz_allocations/{id}";
+};
+
+export type UpdateBizAllocationErrors = {
+  400: BadRequestError;
+  401: UnauthorizedError;
+  403: ForbiddenError;
+  404: BadRequestNotFoundError;
+  409: ConflictError;
+  500: InternalServerError;
+  503: ServiceUnavailableError;
+};
+
+export type UpdateBizAllocationError = UpdateBizAllocationErrors[keyof UpdateBizAllocationErrors];
+
+export type UpdateBizAllocationResponses = {
+  200: BizAllocation;
+};
+
+export type UpdateBizAllocationResponse =
+  UpdateBizAllocationResponses[keyof UpdateBizAllocationResponses];

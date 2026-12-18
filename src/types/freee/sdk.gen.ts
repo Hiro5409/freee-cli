@@ -25,6 +25,15 @@ import type {
   ApplyUserMatchersData,
   ApplyUserMatchersErrors,
   ApplyUserMatchersResponses,
+  BulkCreateDealRenewsData,
+  BulkCreateDealRenewsErrors,
+  BulkCreateDealRenewsResponses,
+  BulkDeleteDealRenewsData,
+  BulkDeleteDealRenewsErrors,
+  BulkDeleteDealRenewsResponses,
+  BulkUpdateDealRenewsData,
+  BulkUpdateDealRenewsErrors,
+  BulkUpdateDealRenewsResponses,
   CreateAccountGroupData,
   CreateAccountGroupErrors,
   CreateAccountGroupResponses,
@@ -34,6 +43,12 @@ import type {
   CreateApprovalRequestData,
   CreateApprovalRequestErrors,
   CreateApprovalRequestResponses,
+  CreateBizAllocationData,
+  CreateBizAllocationDealsData,
+  CreateBizAllocationDealsErrors,
+  CreateBizAllocationDealsResponses,
+  CreateBizAllocationErrors,
+  CreateBizAllocationResponses,
   CreateDealData,
   CreateDealErrors,
   CreateDealPaymentData,
@@ -118,6 +133,9 @@ import type {
   DestroyApprovalRequestData,
   DestroyApprovalRequestErrors,
   DestroyApprovalRequestResponses,
+  DestroyBizAllocationData,
+  DestroyBizAllocationErrors,
+  DestroyBizAllocationResponses,
   DestroyDealData,
   DestroyDealErrors,
   DestroyDealPaymentData,
@@ -205,6 +223,9 @@ import type {
   GetBanksData,
   GetBanksErrors,
   GetBanksResponses,
+  GetBizAllocationsData,
+  GetBizAllocationsErrors,
+  GetBizAllocationsResponses,
   GetCompaniesData,
   GetCompaniesErrors,
   GetCompaniesResponses,
@@ -436,6 +457,9 @@ import type {
   UpdateApprovalRequestData,
   UpdateApprovalRequestErrors,
   UpdateApprovalRequestResponses,
+  UpdateBizAllocationData,
+  UpdateBizAllocationErrors,
+  UpdateBizAllocationResponses,
   UpdateDealData,
   UpdateDealErrors,
   UpdateDealPaymentData,
@@ -963,6 +987,57 @@ export const updateDealRenew = <ThrowOnError extends boolean = true>(
   (options.client ?? client).put<UpdateDealRenewResponses, UpdateDealRenewErrors, ThrowOnError>({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/deals/{id}/renews/{renew_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+export const bulkCreateDealRenews = <ThrowOnError extends boolean = true>(
+  options: Options<BulkCreateDealRenewsData, ThrowOnError>,
+): RequestResult<BulkCreateDealRenewsResponses, BulkCreateDealRenewsErrors, ThrowOnError> =>
+  (options.client ?? client).post<
+    BulkCreateDealRenewsResponses,
+    BulkCreateDealRenewsErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/deals/{id}/renews/bulk_create",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+export const bulkUpdateDealRenews = <ThrowOnError extends boolean = true>(
+  options: Options<BulkUpdateDealRenewsData, ThrowOnError>,
+): RequestResult<BulkUpdateDealRenewsResponses, BulkUpdateDealRenewsErrors, ThrowOnError> =>
+  (options.client ?? client).put<
+    BulkUpdateDealRenewsResponses,
+    BulkUpdateDealRenewsErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/deals/{id}/renews/bulk_update",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+export const bulkDeleteDealRenews = <ThrowOnError extends boolean = true>(
+  options: Options<BulkDeleteDealRenewsData, ThrowOnError>,
+): RequestResult<BulkDeleteDealRenewsResponses, BulkDeleteDealRenewsErrors, ThrowOnError> =>
+  (options.client ?? client).post<
+    BulkDeleteDealRenewsResponses,
+    BulkDeleteDealRenewsErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/deals/{id}/renews/bulk_delete",
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -2732,6 +2807,81 @@ export const applyUserMatchers = <ThrowOnError extends boolean = true>(
   >({
     security: [{ scheme: "bearer", type: "http" }],
     url: "/api/1/user_matchers/apply",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+export const getBizAllocations = <ThrowOnError extends boolean = true>(
+  options: Options<GetBizAllocationsData, ThrowOnError>,
+): RequestResult<GetBizAllocationsResponses, GetBizAllocationsErrors, ThrowOnError> =>
+  (options.client ?? client).get<GetBizAllocationsResponses, GetBizAllocationsErrors, ThrowOnError>(
+    {
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/1/biz_allocations",
+      ...options,
+    },
+  );
+
+export const createBizAllocation = <ThrowOnError extends boolean = true>(
+  options: Options<CreateBizAllocationData, ThrowOnError>,
+): RequestResult<CreateBizAllocationResponses, CreateBizAllocationErrors, ThrowOnError> =>
+  (options.client ?? client).post<
+    CreateBizAllocationResponses,
+    CreateBizAllocationErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/biz_allocations",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+export const createBizAllocationDeals = <ThrowOnError extends boolean = true>(
+  options: Options<CreateBizAllocationDealsData, ThrowOnError>,
+): RequestResult<CreateBizAllocationDealsResponses, CreateBizAllocationDealsErrors, ThrowOnError> =>
+  (options.client ?? client).post<
+    CreateBizAllocationDealsResponses,
+    CreateBizAllocationDealsErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/biz_allocations/deals",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+export const destroyBizAllocation = <ThrowOnError extends boolean = true>(
+  options: Options<DestroyBizAllocationData, ThrowOnError>,
+): RequestResult<DestroyBizAllocationResponses, DestroyBizAllocationErrors, ThrowOnError> =>
+  (options.client ?? client).delete<
+    DestroyBizAllocationResponses,
+    DestroyBizAllocationErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/biz_allocations/{id}",
+    ...options,
+  });
+
+export const updateBizAllocation = <ThrowOnError extends boolean = true>(
+  options: Options<UpdateBizAllocationData, ThrowOnError>,
+): RequestResult<UpdateBizAllocationResponses, UpdateBizAllocationErrors, ThrowOnError> =>
+  (options.client ?? client).patch<
+    UpdateBizAllocationResponses,
+    UpdateBizAllocationErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/api/1/biz_allocations/{id}",
     ...options,
     headers: {
       "Content-Type": "application/json",
