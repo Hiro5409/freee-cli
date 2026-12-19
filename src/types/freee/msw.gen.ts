@@ -19,6 +19,12 @@ import type {
   ApiV1SectionsUpsertByCodeResponses,
   ApplyUserMatchersData,
   ApplyUserMatchersResponses,
+  BulkCreateDealRenewsData,
+  BulkCreateDealRenewsResponses,
+  BulkDeleteDealRenewsData,
+  BulkDeleteDealRenewsResponses,
+  BulkUpdateDealRenewsData,
+  BulkUpdateDealRenewsResponses,
   ClientOptions,
   CreateAccountGroupData,
   CreateAccountGroupResponses,
@@ -26,6 +32,10 @@ import type {
   CreateAccountItemResponses,
   CreateApprovalRequestData,
   CreateApprovalRequestResponses,
+  CreateBizAllocationData,
+  CreateBizAllocationDealsData,
+  CreateBizAllocationDealsResponses,
+  CreateBizAllocationResponses,
   CreateDealData,
   CreateDealPaymentData,
   CreateDealPaymentResponses,
@@ -78,6 +88,7 @@ import type {
   DeleteExpenseApplicationCurrencyResponses,
   DestroyAccountItemResponses,
   DestroyApprovalRequestResponses,
+  DestroyBizAllocationResponses,
   DestroyDealPaymentResponses,
   DestroyDealResponses,
   DestroyExpenseApplicationLineTemplateResponses,
@@ -107,6 +118,7 @@ import type {
   GetApprovalRequestsResponses,
   GetBankResponses,
   GetBanksResponses,
+  GetBizAllocationsResponses,
   GetCompaniesResponses,
   GetCompanyResponses,
   GetDealResponses,
@@ -191,6 +203,8 @@ import type {
   UpdateApprovalRequestActionResponses,
   UpdateApprovalRequestData,
   UpdateApprovalRequestResponses,
+  UpdateBizAllocationData,
+  UpdateBizAllocationResponses,
   UpdateDealData,
   UpdateDealPaymentData,
   UpdateDealPaymentResponses,
@@ -1655,6 +1669,135 @@ export function handleUpdateDealRenew(
       const body = response?.body;
       if (body !== undefined) {
         return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleBulkCreateDealRenewsResponse = {
+  body: BulkCreateDealRenewsResponses[201];
+  status?: 201;
+};
+
+export function handleBulkCreateDealRenews(
+  response?:
+    | HandleBulkCreateDealRenewsResponse
+    | HttpResponseResolver<
+        {
+          id: string;
+        },
+        BulkCreateDealRenewsData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.post<
+    {
+      id: string;
+    },
+    BulkCreateDealRenewsData["body"]
+  >(
+    `${options?.baseUrl ?? "*"}/api/1/deals/:id/renews/bulk_create`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 201 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleBulkUpdateDealRenewsResponse = {
+  body: BulkUpdateDealRenewsResponses[200];
+  status?: 200;
+};
+
+export function handleBulkUpdateDealRenews(
+  response?:
+    | HandleBulkUpdateDealRenewsResponse
+    | HttpResponseResolver<
+        {
+          id: string;
+        },
+        BulkUpdateDealRenewsData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.put<
+    {
+      id: string;
+    },
+    BulkUpdateDealRenewsData["body"]
+  >(
+    `${options?.baseUrl ?? "*"}/api/1/deals/:id/renews/bulk_update`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleBulkDeleteDealRenewsResponse = {
+  body: BulkDeleteDealRenewsResponses[204];
+  status?: 204;
+};
+
+export function handleBulkDeleteDealRenews(
+  response?:
+    | HandleBulkDeleteDealRenewsResponse
+    | HttpResponseResolver<
+        {
+          id: string;
+        },
+        BulkDeleteDealRenewsData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.post<
+    {
+      id: string;
+    },
+    BulkDeleteDealRenewsData["body"]
+  >(
+    `${options?.baseUrl ?? "*"}/api/1/deals/:id/renews/bulk_delete`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return new HttpResponse(body, { status: response?.status ?? 204 });
       }
       if (options?.responseFallback === "passthrough") {
         return;
@@ -6559,6 +6702,189 @@ export function handleApplyUserMatchers(
   );
 }
 
+export type HandleGetBizAllocationsResponse = {
+  body: GetBizAllocationsResponses[200];
+  status?: 200;
+};
+
+export function handleGetBizAllocations(
+  response?: HandleGetBizAllocationsResponse | HttpResponseResolver<never, never>,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.get<never, never>(
+    `${options?.baseUrl ?? "*"}/api/1/biz_allocations`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleCreateBizAllocationResponse = {
+  body: CreateBizAllocationResponses[201];
+  status?: 201;
+};
+
+export function handleCreateBizAllocation(
+  response?:
+    | HandleCreateBizAllocationResponse
+    | HttpResponseResolver<never, CreateBizAllocationData["body"]>,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.post<never, CreateBizAllocationData["body"]>(
+    `${options?.baseUrl ?? "*"}/api/1/biz_allocations`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 201 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleCreateBizAllocationDealsResponse = {
+  body: CreateBizAllocationDealsResponses[200];
+  status?: 200;
+};
+
+export function handleCreateBizAllocationDeals(
+  response?:
+    | HandleCreateBizAllocationDealsResponse
+    | HttpResponseResolver<never, CreateBizAllocationDealsData["body"]>,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.post<never, CreateBizAllocationDealsData["body"]>(
+    `${options?.baseUrl ?? "*"}/api/1/biz_allocations/deals`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleDestroyBizAllocationResponse = {
+  body: DestroyBizAllocationResponses[204];
+  status?: 204;
+};
+
+export function handleDestroyBizAllocation(
+  response?:
+    | HandleDestroyBizAllocationResponse
+    | HttpResponseResolver<
+        {
+          id: string;
+        },
+        never
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.delete<
+    {
+      id: string;
+    },
+    never
+  >(
+    `${options?.baseUrl ?? "*"}/api/1/biz_allocations/:id`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return new HttpResponse(body, { status: response?.status ?? 204 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleUpdateBizAllocationResponse = {
+  body: UpdateBizAllocationResponses[200];
+  status?: 200;
+};
+
+export function handleUpdateBizAllocation(
+  response?:
+    | HandleUpdateBizAllocationResponse
+    | HttpResponseResolver<
+        {
+          id: string;
+        },
+        UpdateBizAllocationData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.patch<
+    {
+      id: string;
+    },
+    UpdateBizAllocationData["body"]
+  >(
+    `${options?.baseUrl ?? "*"}/api/1/biz_allocations/:id`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
 export type MswHandlerFactories = {
   getPartners: typeof handleGetPartners;
   createPartner: typeof handleCreatePartner;
@@ -6597,6 +6923,9 @@ export type MswHandlerFactories = {
   createDealRenew: typeof handleCreateDealRenew;
   deleteDealRenew: typeof handleDeleteDealRenew;
   updateDealRenew: typeof handleUpdateDealRenew;
+  bulkCreateDealRenews: typeof handleBulkCreateDealRenews;
+  bulkUpdateDealRenews: typeof handleBulkUpdateDealRenews;
+  bulkDeleteDealRenews: typeof handleBulkDeleteDealRenews;
   createDealPayment: typeof handleCreateDealPayment;
   destroyDealPayment: typeof handleDestroyDealPayment;
   updateDealPayment: typeof handleUpdateDealPayment;
@@ -6727,6 +7056,11 @@ export type MswHandlerFactories = {
   getUserMatcher: typeof handleGetUserMatcher;
   updateUserMatcher: typeof handleUpdateUserMatcher;
   applyUserMatchers: typeof handleApplyUserMatchers;
+  getBizAllocations: typeof handleGetBizAllocations;
+  createBizAllocation: typeof handleCreateBizAllocation;
+  createBizAllocationDeals: typeof handleCreateBizAllocationDeals;
+  destroyBizAllocation: typeof handleDestroyBizAllocation;
+  updateBizAllocation: typeof handleUpdateBizAllocation;
 };
 
 export type CreateMswHandlersResult = {
@@ -6782,6 +7116,9 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
     createDealRenew: wrap(handleCreateDealRenew),
     deleteDealRenew: wrap(handleDeleteDealRenew),
     updateDealRenew: wrap(handleUpdateDealRenew),
+    bulkCreateDealRenews: wrap(handleBulkCreateDealRenews),
+    bulkUpdateDealRenews: wrap(handleBulkUpdateDealRenews),
+    bulkDeleteDealRenews: wrap(handleBulkDeleteDealRenews),
     createDealPayment: wrap(handleCreateDealPayment),
     destroyDealPayment: wrap(handleDestroyDealPayment),
     updateDealPayment: wrap(handleUpdateDealPayment),
@@ -6916,6 +7253,11 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
     getUserMatcher: wrap(handleGetUserMatcher),
     updateUserMatcher: wrap(handleUpdateUserMatcher),
     applyUserMatchers: wrap(handleApplyUserMatchers),
+    getBizAllocations: wrap(handleGetBizAllocations),
+    createBizAllocation: wrap(handleCreateBizAllocation),
+    createBizAllocationDeals: wrap(handleCreateBizAllocationDeals),
+    destroyBizAllocation: wrap(handleDestroyBizAllocation),
+    updateBizAllocation: wrap(handleUpdateBizAllocation),
   };
   const all: CreateMswHandlersResult["all"] = (options = {}) => {
     type OverrideValue<R> = R | [response?: R, options?: RequestHandlerOptions];
@@ -6927,6 +7269,9 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
       invoke(pick.upsertSegmentTag, overrides.upsertSegmentTag),
       invoke(pick.getJournalStatus, overrides.getJournalStatus),
       invoke(pick.downloadJournal, overrides.downloadJournal),
+      invoke(pick.bulkCreateDealRenews, overrides.bulkCreateDealRenews),
+      invoke(pick.bulkUpdateDealRenews, overrides.bulkUpdateDealRenews),
+      invoke(pick.bulkDeleteDealRenews, overrides.bulkDeleteDealRenews),
       invoke(pick.deleteDealRenew, overrides.deleteDealRenew),
       invoke(pick.updateDealRenew, overrides.updateDealRenew),
       invoke(pick.destroyDealPayment, overrides.destroyDealPayment),
@@ -7002,6 +7347,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
       invoke(pick.getApprovalRequestForms, overrides.getApprovalRequestForms),
       invoke(pick.getPurchaseRequestsForms, overrides.getPurchaseRequestsForms),
       invoke(pick.applyUserMatchers, overrides.applyUserMatchers),
+      invoke(pick.createBizAllocationDeals, overrides.createBizAllocationDeals),
       invoke(pick.destroyPartner, overrides.destroyPartner),
       invoke(pick.getPartner, overrides.getPartner),
       invoke(pick.updatePartner, overrides.updatePartner),
@@ -7060,6 +7406,8 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
       invoke(pick.destroyUserMatcher, overrides.destroyUserMatcher),
       invoke(pick.getUserMatcher, overrides.getUserMatcher),
       invoke(pick.updateUserMatcher, overrides.updateUserMatcher),
+      invoke(pick.destroyBizAllocation, overrides.destroyBizAllocation),
+      invoke(pick.updateBizAllocation, overrides.updateBizAllocation),
       invoke(pick.getPartners, overrides.getPartners),
       invoke(pick.createPartner, overrides.createPartner),
       invoke(pick.getAccountItems, overrides.getAccountItems),
@@ -7106,6 +7454,8 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
       invoke(pick.createAccountGroup, overrides.createAccountGroup),
       invoke(pick.getUserMatchers, overrides.getUserMatchers),
       invoke(pick.createUserMatcher, overrides.createUserMatcher),
+      invoke(pick.getBizAllocations, overrides.getBizAllocations),
+      invoke(pick.createBizAllocation, overrides.createBizAllocation),
     ];
   };
   return { all, pick };

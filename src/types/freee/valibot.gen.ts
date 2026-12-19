@@ -773,6 +773,152 @@ export const vWalletTxnTransferChargeLine = v.strictObject({
   ),
 });
 
+export const vBizAllocation = v.object({
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  fiscal_year: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  account_item_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  item_id: v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
+  business_use_rate: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+  total_amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  business_use_amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  owner_drawing_amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  recalculated_owner_drawing_amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  unposted_owner_drawing_amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  unposted_owner_drawing_vat: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  needs_recalculate: v.boolean(),
+});
+
+export const vBizAllocationsResponse = v.object({
+  data: v.array(
+    v.object({
+      id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+      company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+      fiscal_year: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      account_item_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+      item_id: v.nullable(
+        v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+      ),
+      business_use_rate: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+      total_amount: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      business_use_amount: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      owner_drawing_amount: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      recalculated_owner_drawing_amount: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      unposted_owner_drawing_amount: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      unposted_owner_drawing_vat: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-9007199254740991),
+        v.maxValue(9007199254740991),
+      ),
+      needs_recalculate: v.boolean(),
+    }),
+  ),
+});
+
+export const vBizAllocationCreateParams = v.object({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  fiscal_year: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  account_item_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  item_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
+  business_use_rate: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+});
+
+export const vBizAllocationUpdateParams = v.object({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  fiscal_year: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  account_item_id: v.optional(
+    v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  ),
+  item_id: v.nullish(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991))),
+  business_use_rate: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
+});
+
+export const vBizAllocationDealsCreateParams = v.object({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  fiscal_year: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+});
+
 export const vExpenseApplicationCreateParams = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   title: v.pipe(v.string(), v.maxLength(250)),
@@ -8860,6 +9006,193 @@ export const vRenewUpdateParams = v.object({
   ),
 });
 
+export const vDealRenewsBulkDeleteParams = v.strictObject({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  renew_ids: v.array(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+});
+
+export const vDealRenewsBulkRenewDetailForCreate = v.strictObject({
+  account_item_id: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  tax_code: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2147483648"),
+    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
+  ),
+  amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  vat: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  partner_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  item_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  section_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_1_tag_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_2_tag_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_3_tag_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  tag_ids: v.nullish(
+    v.array(
+      v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+    ),
+  ),
+  description: v.nullish(v.string()),
+});
+
+export const vDealRenewsBulkRenewForCreate = v.strictObject({
+  update_date: v.pipe(v.string(), v.isoDate()),
+  details: v.array(vDealRenewsBulkRenewDetailForCreate),
+});
+
+export const vDealRenewsBulkCreateParams = v.strictObject({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  renew_target_id: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  renews: v.array(vDealRenewsBulkRenewForCreate),
+});
+
+export const vDealRenewsBulkRenewDetailForUpdate = v.strictObject({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  account_item_id: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  tax_code: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2147483648"),
+    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
+  ),
+  vat: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  partner_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  item_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  section_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_1_tag_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_2_tag_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_3_tag_id: v.nullish(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  tag_ids: v.nullish(
+    v.array(
+      v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+    ),
+  ),
+  description: v.nullish(v.string()),
+});
+
+export const vDealRenewsBulkRenewForUpdate = v.strictObject({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  details: v.array(vDealRenewsBulkRenewDetailForUpdate),
+});
+
+export const vDealRenewsBulkUpdateParams = v.strictObject({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  renews: v.array(vDealRenewsBulkRenewForUpdate),
+});
+
+export const vDealRenewsBulkRenewDetail = v.strictObject({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  entry_side: v.picklist(["debit", "credit"]),
+  account_item_id: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  tax_code: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2147483648"),
+    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
+  ),
+  amount: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  vat: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  partner_id: v.nullable(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  item_id: v.nullable(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  section_id: v.nullable(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_1_tag_id: v.nullable(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_2_tag_id: v.nullable(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  segment_3_tag_id: v.nullable(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  tag_ids: v.array(
+    v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  ),
+  description: v.nullable(v.string()),
+});
+
+export const vDealRenewsBulkRenew = v.strictObject({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+  update_date: v.pipe(v.string(), v.isoDate()),
+  renew_target_id: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+  renew_target_type: v.picklist(["detail", "renew"]),
+  details: v.array(vDealRenewsBulkRenewDetail),
+});
+
+export const vDealRenewsBulkResponse = v.strictObject({
+  data: v.array(vDealRenewsBulkRenew),
+});
+
 export const vExpenseApplicationLineTemplateParams = v.object({
   company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
   name: v.pipe(v.string(), v.maxLength(1000)),
@@ -9297,6 +9630,9 @@ export const vPurchaseRequestDetailResponse = v.object({
     ),
     to_resubmission_purchase_request_id: v.nullish(
       v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+    ),
+    receipt_ids: v.array(
+      v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
     ),
     purchase_request_lines: v.array(
       v.object({
@@ -11543,6 +11879,30 @@ export const vUpdateDealRenewPath = v.object({
 });
 
 export const vUpdateDealRenewResponse = vDealResponse;
+
+export const vBulkCreateDealRenewsBody = vDealRenewsBulkCreateParams;
+
+export const vBulkCreateDealRenewsPath = v.object({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+});
+
+export const vBulkCreateDealRenewsResponse = vDealRenewsBulkResponse;
+
+export const vBulkUpdateDealRenewsBody = vDealRenewsBulkUpdateParams;
+
+export const vBulkUpdateDealRenewsPath = v.object({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+});
+
+export const vBulkUpdateDealRenewsResponse = vDealRenewsBulkResponse;
+
+export const vBulkDeleteDealRenewsBody = vDealRenewsBulkDeleteParams;
+
+export const vBulkDeleteDealRenewsPath = v.object({
+  id: v.pipe(v.number(), v.integer(), v.minValue(-9007199254740991), v.maxValue(9007199254740991)),
+});
+
+export const vBulkDeleteDealRenewsResponse = v.void();
 
 export const vCreateDealPaymentBody = vPaymentParams;
 
@@ -13930,6 +14290,50 @@ export const vApplyUserMatchersBody = v.strictObject({
   ),
 });
 
+export const vGetBizAllocationsQuery = v.object({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  fiscal_year: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+});
+
+export const vGetBizAllocationsResponse = vBizAllocationsResponse;
+
+export const vCreateBizAllocationBody = vBizAllocationCreateParams;
+
+export const vCreateBizAllocationResponse = vBizAllocation;
+
+export const vCreateBizAllocationDealsBody = vBizAllocationDealsCreateParams;
+
+export const vCreateBizAllocationDealsResponse = vBizAllocationsResponse;
+
+export const vDestroyBizAllocationPath = v.object({
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+});
+
+export const vDestroyBizAllocationQuery = v.object({
+  company_id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+  fiscal_year: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(-9007199254740991),
+    v.maxValue(9007199254740991),
+  ),
+});
+
+export const vDestroyBizAllocationResponse = v.void();
+
+export const vUpdateBizAllocationBody = vBizAllocationUpdateParams;
+
+export const vUpdateBizAllocationPath = v.object({
+  id: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9007199254740991)),
+});
+
+export const vUpdateBizAllocationResponse = vBizAllocation;
+
 export const vGetPartnersData = v.object({
   body: v.optional(v.never()),
   path: v.optional(v.never()),
@@ -14149,6 +14553,24 @@ export const vDeleteDealRenewData = v.object({
 export const vUpdateDealRenewData = v.object({
   body: vUpdateDealRenewBody,
   path: vUpdateDealRenewPath,
+  query: v.optional(v.never()),
+});
+
+export const vBulkCreateDealRenewsData = v.object({
+  body: vBulkCreateDealRenewsBody,
+  path: vBulkCreateDealRenewsPath,
+  query: v.optional(v.never()),
+});
+
+export const vBulkUpdateDealRenewsData = v.object({
+  body: vBulkUpdateDealRenewsBody,
+  path: vBulkUpdateDealRenewsPath,
+  query: v.optional(v.never()),
+});
+
+export const vBulkDeleteDealRenewsData = v.object({
+  body: vBulkDeleteDealRenewsBody,
+  path: vBulkDeleteDealRenewsPath,
   query: v.optional(v.never()),
 });
 
@@ -14929,5 +15351,35 @@ export const vUpdateUserMatcherData = v.object({
 export const vApplyUserMatchersData = v.object({
   body: vApplyUserMatchersBody,
   path: v.optional(v.never()),
+  query: v.optional(v.never()),
+});
+
+export const vGetBizAllocationsData = v.object({
+  body: v.optional(v.never()),
+  path: v.optional(v.never()),
+  query: vGetBizAllocationsQuery,
+});
+
+export const vCreateBizAllocationData = v.object({
+  body: vCreateBizAllocationBody,
+  path: v.optional(v.never()),
+  query: v.optional(v.never()),
+});
+
+export const vCreateBizAllocationDealsData = v.object({
+  body: vCreateBizAllocationDealsBody,
+  path: v.optional(v.never()),
+  query: v.optional(v.never()),
+});
+
+export const vDestroyBizAllocationData = v.object({
+  body: v.optional(v.never()),
+  path: vDestroyBizAllocationPath,
+  query: vDestroyBizAllocationQuery,
+});
+
+export const vUpdateBizAllocationData = v.object({
+  body: vUpdateBizAllocationBody,
+  path: vUpdateBizAllocationPath,
   query: v.optional(v.never()),
 });
